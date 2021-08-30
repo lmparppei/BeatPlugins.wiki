@@ -9,9 +9,16 @@ The sample plugins included in this repository demonstrate basic logic behind pl
 
 ## Table Of Contents
 
-* [[Getting Started]]
-* [[Document Model]]
-* [[Accessing the Editor]]
-* [[User Input]]
-   * Advanced Input
-* [[Resident Plugins]]
+* [[Getting started]]
+* [[Document model]]
+* [[API overview]]
+* [[Accessing the editor]]
+* [[User input]]
+* [[Displaying content]]
+  * [[Standalone windows]]
+* [[Resident plugins & listeners]]
+* [[File Access]]
+* Advanced
+  * [[Parsing Fountain files]]
+  * [[Multithreading]]
+* [[Plugin Guidelines]]
