@@ -1,5 +1,3 @@
-## Document Model
-
 Beat parser uses `Line` and `Scene` objects to store the screenplay content. To manipulate the document, you make direct changes to the plain-text screenplay content and parse your changes. `Line` object contains useful information about the parsed line, such as line type, position, if it is a Title Page element etc. `line.string` contains the plain-text contents.
 
 `Scene` is more of an abstraction. It's used to determine where a scene starts, its total length in characters, its color and if it is visible or not. `scene.string` property contains the scene heading. A `Scene` object can be either a normal scene heading, section heading (of any level) or a synopsis line. You can filter out sections and synopsis lines by using `Beat.scenes()`.
@@ -7,7 +5,7 @@ Beat parser uses `Line` and `Scene` objects to store the screenplay content. To 
 You **cannot** add text by manipulating these objects, and the plugin API won't let you do that, either, as the values are read-only. If you want to add, remove or replace some text in the screenplay, you will need to add it manually using indexes.
 
 
-### Manipulating plain-text content
+## Manipulating plain-text content
 
 `Beat.addString(String, index)` – add string at some index  
 `Beat.replaceRange(index, length, string)` – replace a range with a string (which can be empty to remove text)  
