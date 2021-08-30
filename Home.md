@@ -13,5 +13,5 @@ The sample plugins included in this repository demonstrate basic logic behind pl
 * [[Document Model]]
 * [[Accessing the Editor]]
 * [[User Input]]
-** Advanced Input
+   * Advanced Input
 * [[Resident Plugins]]
