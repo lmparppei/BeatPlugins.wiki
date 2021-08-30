@@ -20,7 +20,11 @@ let dialogue = Beat.prompt("Line of dialogue", "What should they say?", "Hello W
 // Do nothing if the user didn't give any input
 if (!dialogue.length || !characterName.length) return;
 
-Beat.addString("\n\n" + characterName.toUpperCase() + "\n" + dialogue + "\n\n", Beat.getText().length)
+// Get the length of text
+let idx = Beat.getText().length
+
+// Add a dialogue block at the end of document
+Beat.addString("\n\n" + characterName.toUpperCase() + "\n" + dialogue + "\n\n", idx)
 ```
 
 Writing plugins is this easy! You can now expand your creation and do weird and wonderful tools for yourself and others to enjoy.
