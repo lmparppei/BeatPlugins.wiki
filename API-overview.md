@@ -1,6 +1,6 @@
 
 
-### Access parsed screenplay content
+## Access parsed screenplay content
 
 `Beat.lines()` – all line objects in the script  
 `Beat.scenes()` – scene objects  
@@ -10,7 +10,7 @@
 `Beat.currentLine` — line which has the caret  
 `Beat.setColorForScene(scene, color)` — set color for a scene object (use `"none"` to remove any existing color)  
 
-### Navigate Through The Document
+## Navigate Through The Document
 
 `Beat.selectedRange()` – returns a range object with `.location` and `.length` properties  
 `Beat.setSelectedRange(location, length)` – set user selection (make sure you don't go out of range)  
@@ -19,7 +19,7 @@
 `Beat.scrollToLine(line)` – scroll to a line object  
 
 
-### User Interaction and Input
+## User Interaction and Input
 
 `Beat.alert("Alert title", "Informative Text")` – simple alert box  
 
@@ -27,7 +27,7 @@
 `Beat.prompt("Title", "Informative Text", "Placeholder string")` – get text input from the user, returns a string  
 `Beat.dropdownPrompt("Title", "Informative Text", [value, value, value])` – allow the user to select a value from an array, returns a string   
 
-#### Advanced Modal Windows
+### Advanced Modal Windows
 
 You can create more advanced modal windows with multiple types of inputs using `Beat.modal()`. It takes in an object with the following properties: `title` (title of the modal), `info` (informative text) and `items: []` (an array of inputs).
 
@@ -74,14 +74,14 @@ Beat.modal({
 })
 ```
 
-### Save Plugin Defaults
+## Save Plugin Defaults
 
-#### App-wide settings
+### App-wide settings
 
 `Beat.getUserDefault("setting name")` – get a user setting  
 `Beat.setUserDefault("setting name", value)` – save a user setting  
 
-#### Document-specific settings
+### Document-specific settings
 
 `Beat.getDocumentSetting("setting name")` – get a document setting  
 `Beat.setDocumentSetting("setting name", value)` – set a document setting  
@@ -89,9 +89,9 @@ Beat.modal({
 Note: If you *really* know what you are doing, you *can* access those using `Beat.setRawDocumentSetting()` and `Beat.getRawDocumentSetting()`. Open a Fountain file created by Beat and see the JSON block at the end of the file, to get a clue about the values.
 
 
-### Listen to changes in document
+## Listen to changes in document
 
-#### Listen to text change
+### Listen to text change
 
 ```javascript
 Beat.onTextChange(
@@ -101,7 +101,7 @@ Beat.onTextChange(
 )
 ```
 
-#### Listen to changes in outline
+### Listen to changes in outline
 
 ```javascript
 Beat.onOutlineChange(
@@ -114,7 +114,7 @@ Beat.onOutlineChange(
 ```
 
 
-#### Listen to current scene
+### Listen to current scene
 
 ```javascript
 const scenes = Beat.outline()
@@ -125,7 +125,7 @@ Beat.onSceneIndexUpdate(
 )
 ```
 
-#### Disabling Listeners
+### Disabling Listeners
 
 ```javascript
 Beat.onTextChangeDisabled = true/false
@@ -135,12 +135,12 @@ Beat.onSceneIndexChangeDisabled = true/false
 ```
 
 
-### Displaying content
+## Displaying content
 
 `Beat.htmlPanel(htmlContent, width, height, callback, okButton)` — displays a modal HTML window  
 `let htmlWindow = Beat.htmlWindow(htmlContent, width, height, callback)` — displays a standalone HTML window  
 
-#### Interacting With Windows
+### Interacting With Windows
 
 `htmlWindow.title` — window title
 `htmlWindow.setTitle(string)` — set window title  
@@ -151,25 +151,25 @@ Beat.onSceneIndexChangeDisabled = true/false
 `htmlWindow.screenSize()` — returns size for the screen window has appeared on 
 `htmlWindow.runJS(javascriptString)` — sends JavaScript to be evaluated in the window  
 
-### File access
+## File access
 
-#### Import data
+### Import data
 `Beat.openFile([extensions], function (filePath) { })` – displays an open dialog for an array of extensions and returns a path  
 `Beat.openFiles([extensions], function ([filePaths]) { })` — as above, but allows selecting multiple files and returns an **array** of paths  
 `Beat.fileToString(path)` – file contents as string  
 `Beat.pdfToString(path)` – converts PDF file contents into a string  
 
-#### Export data
+### Export data
 `Beat.saveFile(extension, function (filePath) { })` – displays a save dialog and returns the path to callback  
 `Beat.writeToFile(path, content)` – write a string to path
 
 
-### Background Threading
+## Background Threading
 
 `Beat.dispatch(function)` — run code in a background thread (note: never access anything related to UI or screenplay content)  
 `Beat.dispatch_sync(function)` — run code in the main thread (to return results to the UI)  
 
-### Accessing the parser
+## Accessing the parser
 
 `Beat.currentParser` — current parser  
 `Beat.parser(stringToParse)` — create a new parser  
