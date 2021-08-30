@@ -28,3 +28,7 @@ Beat.addString("\n\n" + characterName.toUpperCase() + "\n" + dialogue + "\n\n", 
 ```
 
 Writing plugins is this easy! You can now expand your creation and do weird and wonderful tools for yourself and others to enjoy.
+
+## Distributing Plugins
+
+When you are done with your plugin, either zip it and distribute to users as-is, submit a pull request into this repository, or send it via e-mail to get it featured in the Plugin Library.
