@@ -2,7 +2,7 @@
 
 ### Access parsed screenplay content
 
-`Beat.lines()`javascript – all line objects in the script  
+`Beat.lines()` – all line objects in the script  
 `Beat.scenes()` – scene objects  
 `Beat.outline()` – all outline objects, including synopsis & heading markers  
 `Beat.linesForScene(scene)` – lines for a specified scene  
@@ -33,7 +33,7 @@ You can create more advanced modal windows with multiple types of inputs using `
 
 See the example below to get an idea on how advanced modals work.
 
-```
+```javascript
 Beat.modal({
     title: "This is a test modal",
     info: "You can input stuff into multiple types of fields",
