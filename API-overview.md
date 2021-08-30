@@ -91,7 +91,7 @@ Note: If you *really* know what you are doing, you *can* access those using `Bea
 
 ## Listen to changes in document
 
-### Listen to text change
+#### Listen to text change
 
 ```javascript
 Beat.onTextChange(
@@ -101,7 +101,7 @@ Beat.onTextChange(
 )
 ```
 
-### Listen to changes in outline
+#### Listen to changes in outline
 
 ```javascript
 Beat.onOutlineChange(
@@ -114,7 +114,7 @@ Beat.onOutlineChange(
 ```
 
 
-### Listen to current scene
+#### Listen to current scene
 
 ```javascript
 const scenes = Beat.outline()
@@ -125,7 +125,7 @@ Beat.onSceneIndexUpdate(
 )
 ```
 
-### Disabling Listeners
+#### Disabling Listeners
 
 ```javascript
 Beat.onTextChangeDisabled = true/false
