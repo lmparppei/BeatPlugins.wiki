@@ -13,7 +13,7 @@ Select *Tools → Plugin Library* and click on the folder icon on the right. Thi
 
 This code gets an input from the user and adds it at the end of current document.
 
-```
+```javaScript
 let characterName = Beat.prompt("Character name", "The name of your character", "Doe")
 let dialogue = Beat.prompt("Line of dialogue", "What should they say?", "Hello World!")
 
