@@ -22,14 +22,51 @@ Beat.modal({
 For the input objects, you need to set `type`, `name` and `label`. Valid types are `text`, `dropbdown` and `checkbox`.
 
 ```javascript
-{
-     type: "text",
-     name: "myTextInput",
-     label: "Label for the input"
-}
+let items = [
+    {
+        type: "text",
+        name: "myTextInput",
+        label: "Label for the input"
+    }, 
+...]
 ```
 
 See the full example below to get an idea on how advanced modals work.
+
+
+## Examples
+
+### User confirmation
+
+```javascript
+let result = Beat.confirm("Are you sure you want to continue?", "Changes cannot be undone")
+
+if (result) {
+     // Do something
+}
+```
+
+### Text input
+
+This example adds a line of dialogue at the end of document.
+
+```javascript
+let characterName = Beat.prompt("Character name", "The name of your character", "Doe")
+let dialogue = Beat.prompt("Line of dialogue", "What should they say?", "Hello World!")
+
+// Do nothing if the user didn't give any input
+if (!dialogue.length || !characterName.length) return;
+
+// Get the length of text
+let idx = Beat.getText().length
+
+// Add a dialogue block at the end of document
+Beat.addString("\n\n" + characterName.toUpperCase() + "\n" + dialogue + "\n\n", idx)
+```
+
+### Advanced modal example
+
+This example logs the modal window results as JSON.
 
 ```javascript
 Beat.modal({
@@ -71,35 +108,3 @@ Beat.modal({
     }
 })
 ```
-
-
-## Examples
-
-### User confirmation
-
-```javascript
-let result = Beat.confirm("Are you sure you want to continue?", "Changes cannot be undone")
-
-if (result) {
-     // Do something
-}
-```
-
-### Text input
-
-This example adds a line of dialogue at the end of document.
-
-```javascript
-let characterName = Beat.prompt("Character name", "The name of your character", "Doe")
-let dialogue = Beat.prompt("Line of dialogue", "What should they say?", "Hello World!")
-
-// Do nothing if the user didn't give any input
-if (!dialogue.length || !characterName.length) return;
-
-// Get the length of text
-let idx = Beat.getText().length
-
-// Add a dialogue block at the end of document
-Beat.addString("\n\n" + characterName.toUpperCase() + "\n" + dialogue + "\n\n", idx)
-```
-
