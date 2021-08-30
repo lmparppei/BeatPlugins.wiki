@@ -1,0 +1,100 @@
+# Document Model
+
+Beat parser uses `Line` and `Scene` objects to store the screenplay content. To manipulate the document, you make direct changes to the plain-text screenplay content and parse your changes. `Line` object contains useful information about the parsed line, such as line type, position, if it is a Title Page element etc. `line.string` contains the plain-text contents.
+
+`Scene` is more of an abstraction. It's used to determine where a scene starts, its total length in characters, its color and if it is visible or not. `scene.string` property contains the scene heading. A `Scene` object can be either a normal scene heading, section heading (of any level) or a synopsis line. You can filter out sections and synopsis lines by using `Beat.scenes()`.
+
+You **cannot** add text by manipulating these objects, and the plugin API won't let you do that, either, as the values are read-only. If you want to add, remove or replace some text in the screenplay, you will need to add it manually using indexes.
+
+
+### Manipulating plain-text content
+
+`Beat.addString(String, index)` – add string at some index  
+`Beat.replaceRange(index, length, string)` – replace a range with a string (which can be empty to remove text)  
+
+Any changes you make are directly represented in the `Line` objects. That's why you can iterate through lines, make changes on the run, and the positions are kept up to date during iteration, as long as you don't add multiple lines.
+  
+## Accessing parsed content
+
+### Lines
+
+**PLEASE NOTE:** You can't just make changes to the line string objects. Every change to the screenplay has to go through the parser, which means using `Beat.addString`, `Beat.replaceRange` etc. to change the document. Never change the values, just read them.
+
+`Beat.lines()` array contains all the lines in the script as objects. This is not a copy of the array, but the actual line array from parser. A line object contains multiple values, including but not limited to:
+
+`line.string` — string content  
+`line.position` — starting index of line  
+`line.textRange` — range of the line (`{ location: ..., range: ... }`)  
+`line.range` — full location and length INCLUDING line break  
+`line.typeAsString()` — "Heading" / "Action" / "Dialogue" / "Parenthetical" etc.  
+`line.isTitlePage()` — true/false  
+`line.isInvisible()` — true/false  
+`line.cleanedString()` — non-printing stuff removed  
+`line.stripFormatting()` – non-printing suff and any Fountain formatting removed  
+`line.omitted`— true/false  
+`line.note` — if the line is a note (wrapped in `[[]]`), true/false  
+`line.clone()` — make a copy of the line into memory  
+
+Iterate through lines:
+```
+for (const line of Beat.lines()) {  
+    // Do something  
+}  
+``` 
+
+
+### Scenes
+
+`scene.line` – line object which begins the scene (ie. heading)  
+`scene.position` — starting index  
+`scene.length` — scene length in characters  
+`scene.string` — scene heading (eg. INT. HOUSE - DAY)  
+`scene.color` — scene color as string  
+`scene.omited` — true/false  
+`scene.storylines` — storylines for the scene  
+`scene.sectionDepth` – depth of a section element  
+`scene.typeAsString()` — scene type (heading, section, synopse)  
+    
+Iterate through the outline (includes sections and synopsis markers):  
+```
+for (const scene of Beat.outline()) {
+    // ...
+}
+```
+
+Iterate through **scenes only**:  
+```
+for (const scene of Beat.scenes()) {
+    // ...
+}
+```
+
+**NOTE**: Avoid calling `Beat.scenes()` and `Beat.outline()` too often. Both build the whole outline from scratch and can slow down your performance. If possible, save the structure into a variable in the beginning: `const scenes = Beat.scenes()`
+  
+
+### Paginator
+
+You can calculate page lengths for lines using the paginator. It can return either a number of pages used, or page length in eights. By default, paginator uses page size (A4/US Letter) from the print dialog.
+
+`const paginator = Beat.paginator()` — create a new paginator instance  
+`paginator.paginateLines(lines)` — paginate given lines  
+`paginator.numberOfPages` — full number of pages  
+`paginator.lengthInEights` — page length in eights, returns `[fullPages, eights]`  
+`paginator.setPageSize(0)` — set page size, `0` for A4, `1` for US Letter  
+
+Calculate individual scene lengths in eights:
+
+```
+const paginator = Beat.paginator() // Create new paginator instance
+const scenes = Beat.scenes()
+
+for (const scene of scenes) {
+    const lines = Beat.linesForScene(scene)
+    paginator.paginateLines(lines)
+    
+    let eights = paginator.lengthInEights() // Returns [pages, eights]
+}
+``` 
+
+**NOTE**: Plan is to deprecate the current paginator as soon as possible. This can be either next week or two years from now. Future paginator will still have the same methods and keywords, and I'll try to keep it backwards-compatible.
+  
