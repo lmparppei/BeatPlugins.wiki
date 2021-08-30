@@ -84,3 +84,22 @@ if (result) {
      // Do something
 }
 ```
+
+### Text input
+
+This example adds a line of dialogue at the end of document.
+
+```javascript
+let characterName = Beat.prompt("Character name", "The name of your character", "Doe")
+let dialogue = Beat.prompt("Line of dialogue", "What should they say?", "Hello World!")
+
+// Do nothing if the user didn't give any input
+if (!dialogue.length || !characterName.length) return;
+
+// Get the length of text
+let idx = Beat.getText().length
+
+// Add a dialogue block at the end of document
+Beat.addString("\n\n" + characterName.toUpperCase() + "\n" + dialogue + "\n\n", idx)
+```
+
