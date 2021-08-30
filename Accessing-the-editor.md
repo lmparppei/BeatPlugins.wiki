@@ -7,11 +7,11 @@ Once you manipulate the document, your changes will get parsed immediately. Note
 
 ## Selections
 
-Beat.selectedRange() – returns a range object with .location and .length properties
-Beat.setSelectedRange(location, length) – set user selection (make sure you don't go out of range)
-Beat.scrollTo(index) – scroll to character index
-Beat.scrollToScene(scene) – scroll to a scene object
-Beat.scrollToLine(line) – scroll to a line object
+`Beat.selectedRange()` – returns a range object with `.location` and `.length` properties  
+`Beat.setSelectedRange(location, length)` – set user selection (make sure you don't go out of range)  
+`Beat.scrollTo(index)` – scroll to character index  
+`Beat.scrollToScene(scene)` – scroll to a scene object  
+`Beat.scrollToLine(line)` – scroll to a line object  
 
 ## Examples
 
