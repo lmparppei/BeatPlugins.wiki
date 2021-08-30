@@ -8,6 +8,7 @@ A plugin can be either contained a single file (`Plugin.beatPlugin`) or live in 
 
 The sample plugins included in this repository demonstrate basic logic behind plugins. The best way learn plugin development is to study the existing ones and refer to this Wiki.
 
+If you are planning on creating your own plugins and are confused by this documentation, drop by the Beat Discord and ask for tips and tricks.
 
 ## Table Of Contents
 
