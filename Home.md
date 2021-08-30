@@ -1,8 +1,10 @@
 # Beat Plugin API Wiki
 
-Plugins are written in JavaScript. Beat provides a simple API to interact with the app.
+Welcome to the Beat Plugin API wiki! 
 
-A plugin can be either a single file (`Plugin.beatPlugin`) or a folder containing script file by the same name (ie. `Plugin.beatPlugin/Plugin.beatPlugin`. In the folder model, plugins can access supporting asset files, such as HTML templates.
+Beat provides a a simple API to interact with the app, so users can write their own plugins and extensions using JavaScript.
+
+A plugin can be either contained a single file (`Plugin.beatPlugin`) or live in a folder which contains a script file by the same name (ie. `Plugin.beatPlugin/Plugin.beatPlugin`. In the folder model, plugins can access supporting asset files, such as HTML templates.
 
 The sample plugins included in this repository demonstrate basic logic behind plugins. The best way learn plugin development is to study the existing ones and refer to this Wiki.
 
