@@ -1,0 +1,184 @@
+
+
+### Access parsed screenplay content
+
+`Beat.lines()` – all line objects in the script  
+`Beat.scenes()` – scene objects  
+`Beat.outline()` – all outline objects, including synopsis & heading markers  
+`Beat.linesForScene(scene)` – lines for a specified scene  
+`Beat.getText()` — whole document as string  
+`Beat.currentLine` — line which has the caret  
+`Beat.setColorForScene(scene, color)` — set color for a scene object (use `"none"` to remove any existing color)  
+
+### Navigate Through The Document
+
+`Beat.selectedRange()` – returns a range object with `.location` and `.length` properties  
+`Beat.setSelectedRange(location, length)` – set user selection (make sure you don't go out of range)  
+`Beat.scrollTo(index)` – scroll to character index  
+`Beat.scrollToScene(scene)` – scroll to a scene object  
+`Beat.scrollToLine(line)` – scroll to a line object  
+
+
+### User Interaction and Input
+
+`Beat.alert("Alert title", "Informative Text")` – simple alert box  
+
+`Beat.confirm("Title", "Informative text")` — ask for confirmation, returns `true` or `false`  
+`Beat.prompt("Title", "Informative Text", "Placeholder string")` – get text input from the user, returns a string  
+`Beat.dropdownPrompt("Title", "Informative Text", [value, value, value])` – allow the user to select a value from an array, returns a string   
+
+#### Advanced Modal Windows
+
+You can create more advanced modal windows with multiple types of inputs using `Beat.modal()`. It takes in an object with the following properties: `title` (title of the modal), `info` (informative text) and `items: []` (an array of inputs).
+
+See the example below to get an idea on how advanced modals work.
+
+```
+Beat.modal({
+    title: "This is a test modal",
+    info: "You can input stuff into multiple types of fields",
+    items: [
+        {
+            type: "text",
+            name: "characterName",
+            label: "Character Name",
+            placeholder: "First Name"
+        },
+        {
+            type: "dropdown",
+            name: "characterRole",
+            label: "Role",
+            items: ["Protagonist", "Supporting Character", "Other"]
+        },
+        {
+            type: "space"
+        },
+        {
+            type: "checkbox",
+            name: "important",
+            label: "This is an important character"
+        },
+        {
+            type: "checkbox",
+            name: "recurring",
+            label: "Recurring character"
+        }
+    ]
+}, function(response) {
+    if (response) {
+        // The user clicked OK
+        Beat.log(JSON.stringify(response))
+    } else {
+        // The user clicked CANCEL
+    }
+})
+```
+
+### Save Plugin Defaults
+
+#### App-wide settings
+
+`Beat.getUserDefault("setting name")` – get a user setting  
+`Beat.setUserDefault("setting name", value)` – save a user setting  
+
+#### Document-specific settings
+
+`Beat.getDocumentSetting("setting name")` – get a document setting  
+`Beat.setDocumentSetting("setting name", value)` – set a document setting  
+
+Note: If you *really* know what you are doing, you *can* access those using `Beat.setRawDocumentSetting()` and `Beat.getRawDocumentSetting()`. Open a Fountain file created by Beat and see the JSON block at the end of the file, to get a clue about the values.
+
+
+### Listen to changes in document
+
+#### Listen to text change
+
+```javascript
+Beat.onTextChange(
+    function (location, length) {
+        Beat.log("Edited at " + location + " (length: " + length +")")
+    }
+)
+```
+
+#### Listen to changes in outline
+
+```javascript
+Beat.onOutlineChange(
+    function (...outline) {
+        for (let i=0; i < outline.length; i++) {
+            // Do something with the new outline
+        }
+    }
+)
+```
+
+
+#### Listen to current scene
+
+```javascript
+const scenes = Beat.outline()
+Beat.onSceneIndexUpdate(
+    function (sceneIndex) {
+        let currentScene = scenes[sceneIndex]
+    }
+)
+```
+
+#### Disabling Listeners
+
+```javascript
+Beat.onTextChangeDisabled = true/false
+Beat.onOutlineChangeDisabled = true/false
+Beat.onSelectionChangeDisabled = true/false
+Beat.onSceneIndexChangeDisabled = true/false
+```
+
+
+### Displaying content
+
+`Beat.htmlPanel(htmlContent, width, height, callback, okButton)` — displays a modal HTML window  
+`let htmlWindow = Beat.htmlWindow(htmlContent, width, height, callback)` — displays a standalone HTML window  
+
+#### Interacting With Windows
+
+`htmlWindow.title` — window title
+`htmlWindow.setTitle(string)` — set window title  
+`htmlWindow.setHTML(htmlString)` — set window content  
+`htmlWindow.close()` — close the window and run callback  
+`htmlWindow.setFrame(x, y, width, height)` — set window position and size  
+`htmlWindow.getFrame()` — returns position and size for the window  
+`htmlWindow.screenSize()` — returns size for the screen window has appeared on 
+`htmlWindow.runJS(javascriptString)` — sends JavaScript to be evaluated in the window  
+
+### File access
+
+#### Import data
+`Beat.openFile([extensions], function (filePath) { })` – displays an open dialog for an array of extensions and returns a path  
+`Beat.openFiles([extensions], function ([filePaths]) { })` — as above, but allows selecting multiple files and returns an **array** of paths  
+`Beat.fileToString(path)` – file contents as string  
+`Beat.pdfToString(path)` – converts PDF file contents into a string  
+
+#### Export data
+`Beat.saveFile(extension, function (filePath) { })` – displays a save dialog and returns the path to callback  
+`Beat.writeToFile(path, content)` – write a string to path
+
+
+### Background Threading
+
+`Beat.dispatch(function)` — run code in a background thread (note: never access anything related to UI or screenplay content)  
+`Beat.dispatch_sync(function)` — run code in the main thread (to return results to the UI)  
+
+### Accessing the parser
+
+`Beat.currentParser` — current parser  
+`Beat.parser(stringToParse)` — create a new parser  
+
+`parser.lines` — line objects *(**note**: property, not a method)*  
+`parser.outline` — all scene objects, including synopsis lines and sections *(note: property, not a method)*  
+`parser.scenes` — scene objects only *(**note**: property, not a method)*  
+`parser.titlePage` — title page elements  
+`parser.linesInRange({ location: x, length: y })` — get all lines in the selected range *(**note:** parameter has to be a range object)*  
+`parser.lineAtIndex(index)` — get line item at given character index  
+`parser.sceneAtIndex(index)` — get outline item at given character index  
+
