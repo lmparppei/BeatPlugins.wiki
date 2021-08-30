@@ -2,7 +2,7 @@
 
 ### Access parsed screenplay content
 
-`Beat.lines()` – all line objects in the script  
+`Beat.lines()`javascript – all line objects in the script  
 `Beat.scenes()` – scene objects  
 `Beat.outline()` – all outline objects, including synopsis & heading markers  
 `Beat.linesForScene(scene)` – lines for a specified scene  
