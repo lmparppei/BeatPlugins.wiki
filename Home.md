@@ -10,7 +10,10 @@ The sample plugins included in this repository demonstrate basic logic behind pl
 ## Table Of Contents
 
 * [[Getting started]]
-* [[Document model]]
+* Manipulating the document
+  * [[Document model]]
+  * [[Accessing the document]]
+  * [[Pagination]]
 * [[API overview]]
 * [[Accessing the editor]]
 * [[User input]]
