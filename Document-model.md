@@ -1,4 +1,4 @@
-# Document Model
+## Document Model
 
 Beat parser uses `Line` and `Scene` objects to store the screenplay content. To manipulate the document, you make direct changes to the plain-text screenplay content and parse your changes. `Line` object contains useful information about the parsed line, such as line type, position, if it is a Title Page element etc. `line.string` contains the plain-text contents.
 
