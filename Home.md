@@ -9,5 +9,9 @@ The sample plugins included in this repository demonstrate basic logic behind pl
 
 ## Table Of Contents
 
-1. [[Document Model]]
-2. [[User Interaction]]
+* [[Getting Started]]
+* [[Document Model]]
+* [[Accessing the Editor]]
+* [[User Input]]
+** Advanced Input
+* [[Resident Plugins]]
