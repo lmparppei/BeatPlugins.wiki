@@ -16,7 +16,7 @@ If you are planning on creating your own plugins and are confused by this docume
 * [[Document model]]
 * [[API overview]]
 * [[Accessing the editor]]
-* [[User input & interaction]]
+* [[Modal windows and prompts]]
 * [[Displaying content]]
   * [[Standalone windows]]
 * [[Resident plugins & listeners]]
