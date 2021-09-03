@@ -20,7 +20,7 @@ If you are planning on creating your own plugins and are confused by this docume
 * [[Displaying content]]
   * [[Standalone windows]]
 * [[Resident plugins & listeners]]
-* [[File Access]]
+* [[File access]]
 * Advanced
   * [[Parsing Fountain files]]
   * [[Multithreading]]
