@@ -161,6 +161,8 @@ Beat.onSceneIndexChangeDisabled = true/false
 
 ## File access
 
+*See [[File access]]*
+
 ### Import data
 `Beat.openFile([extensions], function (filePath) { })` – displays an open dialog for an array of extensions and returns a path  
 `Beat.openFiles([extensions], function ([filePaths]) { })` — as above, but allows selecting multiple files and returns an **array** of paths  
@@ -172,7 +174,9 @@ Beat.onSceneIndexChangeDisabled = true/false
 `Beat.writeToFile(path, content)` – write a string to path
 
 
-## Background Threading
+## Background threading
+
+*See [[Background threading]]*
 
 `Beat.dispatch(function)` — run code in a background thread (note: never access anything related to UI or screenplay content)  
 `Beat.dispatch_sync(function)` — run code in the main thread (to return results to the UI)  
