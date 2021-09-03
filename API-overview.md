@@ -2,6 +2,8 @@
 
 ## Access parsed screenplay content
 
+*See [[Document model]]*
+
 `Beat.lines()` – all line objects in the script  
 `Beat.scenes()` – scene objects  
 `Beat.outline()` – all outline objects, including synopsis & heading markers  
@@ -12,6 +14,8 @@
 
 ## Navigate Through The Document
 
+*See [[Accessing the editor]]*
+
 `Beat.selectedRange()` – returns a range object with `.location` and `.length` properties  
 `Beat.setSelectedRange(location, length)` – set user selection (make sure you don't go out of range)  
 `Beat.scrollTo(index)` – scroll to character index  
@@ -19,7 +23,9 @@
 `Beat.scrollToLine(line)` – scroll to a line object  
 
 
-## User Interaction and Input
+## Modal windows and prompts
+
+*See [[Modal windows and prompts]]*
 
 `Beat.alert("Alert title", "Informative Text")` – simple alert box  
 
@@ -90,6 +96,8 @@ Note: If you *really* know what you are doing, you *can* access those using `Bea
 
 
 ## Listen to changes in document
+
+*See [[Resident plugins]]*
 
 #### Listen to text change
 
