@@ -2,6 +2,8 @@ More elaborate panels and views can be created using HTML.
 
 There are two options: **HTML panel** and **HTML window**. The panel is a modal, which allows you to display a one-time HTML screen, with buttons for dismissing it. HTML window is a standalone window, which you can update while the user edits the document. Both come with a preloaded CSS, which you can append to taste. 
 
+Examples below use HTML code created straight inside the plugin code, but you probably should use `Beat.assetAsString()` to fetch the HTML content from a plugin asset. See the existing plugins for simple examples.
+
 **NOTE**: You **cannot** run Beat plugin code from inside the windows. They are separate instances from the app itself. When using a HTML window, you can use `Beat.call(evalString)` at any time to execute JavaScript code in the plugin, or use `htmlWindow.runJS(evalString)` to evaluate code inside the window instance. This is a constant ping-pong of asynchronous data, but we'll get to that.
 
 ## HTML Panel
@@ -141,40 +143,68 @@ HTML:
 Communicating with the window is a constant and convoluted ping-pong of evaluations and stringified data. Look through existing plugin code or drop by Beat Discord to ask for help.  
 
 
-### Example
+## Examples
+
+## HTML window example
 
 This example displays current scene title in a floating HTML window, and logs success whenever that happens.
 
 ```javascript
 Beat.openConsole()
 
-let htmlContent = "<h1>Current Scene</h1>\
-                   <p id='sceneTitle'></p>\
+let htmlContent = "<b>Current Scene</b>\
+                   <p id='sceneTitle'>...</p>\
                    <script>\
-                       function setTitle(string) {
-                           const titleLabel = document.getElementById('sceneTitle')
-                           titleLabel.innerHTML = string
-                           Beat.call("Beat.custom.success()")
+                       function setTitle(string) {\
+                       	   var element = document.getElementById('sceneTitle');\
+                           element.innerHTML = string\
                        }\
                    </script>"
 
-let htmlWindow = Beat.htmlWindow(htmlContent, 200, 80, function () {
+let htmlWindow = Beat.htmlWindow(htmlContent, 300, 80, function () {
     Beat.end()
 })
 
 const scenes = Beat.outline()
 
 Beat.onSceneIndexUpdate(function (index) {
-    let scene = outline[index]
+    let scene = scenes[index]
     let title = scene.string
-    htmlWindow.runJS("setTitle(\"" + title + "\")")
+    htmlWindow.runJS("setTitle('" + title + "')")
 })
 
 Beat.custom = {
-    success = function() { 
+    success: function() { 
                   Beat.log("Success!")
               }
 }
 ```
 
+## Asset files
 
+HTML files can be saved as assets in your plugin container folder, and then stored into a string variable.
+
+```javascript
+let ui = Beat.assetAsString("ui.html")
+Beat.htmlWindow(ui, 600, 500, function () { Beat.end(); })
+```
+
+
+## Saving window position on screen
+
+You can store the window position, so that when the plugin is opened next time, it shows at the same position.
+
+```javascript
+htmlWindow = Beat.htmlWindow(html, 800, 600, function () {
+    // Save current frame position to plugin user defaults
+    let frame = htmlWindow.getFrame()
+    Beat.setUserDefault("frame", frame)
+    Beat.end()
+})
+```
+
+// Fetch plugin position from user defaults AFTER it was already opened.
+// If a position was saved, set window frame accordingly.
+const frame = Beat.getUserDefault("frame")
+if (frame) htmlWindow.setFrame(frame.x, frame.y, frame.width, frame.height);
+``` 
