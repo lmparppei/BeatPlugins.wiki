@@ -97,7 +97,7 @@ Note: If you *really* know what you are doing, you *can* access those using `Bea
 
 ## Listen to changes in document
 
-*See [[Resident plugins]]*
+*See [[Resident plugins and listeners]]*
 
 #### Listen to text change
 
@@ -143,7 +143,9 @@ Beat.onSceneIndexChangeDisabled = true/false
 ```
 
 
-## Displaying content
+## Displaying HTML content
+
+*See [[Displaying HTML content]]*
 
 `Beat.htmlPanel(htmlContent, width, height, callback, okButton)` — displays a modal HTML window  
 `let htmlWindow = Beat.htmlWindow(htmlContent, width, height, callback)` — displays a standalone HTML window  
