@@ -18,7 +18,7 @@ If you are planning on creating your own plugins and are confused by this docume
 * [[Accessing the editor]]
 * [[Modal windows and prompts]]
 * [[Displaying HTML content]]
-* [[Resident plugins & listeners]]
+* [[Resident plugins and listeners]]
 * [[File access]]
 * Advanced
   * [[Parsing Fountain files]]
