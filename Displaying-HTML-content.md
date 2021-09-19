@@ -143,7 +143,11 @@ Communicating with the window is a constant and convoluted ping-pong of evaluati
 
 ### Example
 
+This example displays current scene title in a floating HTML window, and logs success whenever that happens.
+
 ```javascript
+Beat.openConsole()
+
 let htmlContent = "<h1>Current Scene</h1>\
                    <p id='sceneTitle'></p>\
                    <script>\
@@ -167,6 +171,9 @@ Beat.onSceneIndexUpdate(function (index) {
 })
 
 Beat.custom = {
+    success = function() { 
+                  Beat.log("Success!")
+              }
 }
 ```
 
