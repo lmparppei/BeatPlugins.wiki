@@ -2,7 +2,7 @@
 
 The easiest way to debug your plugin code is to do it using the plugin console.
 
-`Beat.openConsole()` — open console window
+`Beat.openConsole()` — open console window  
 `Beat.log(string)` — log something *(**note:** single argument only)*
 
 
