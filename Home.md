@@ -22,5 +22,5 @@ If you are planning on creating your own plugins and are confused by this docume
 * [[File access]]
 * Advanced
   * [[Parsing Fountain files]]
-  * [[Multithreading]]
+  * [[Background threading]]
 * [[Plugin Guidelines]]
