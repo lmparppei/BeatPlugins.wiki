@@ -145,7 +145,7 @@ Communicating with the window is a constant and convoluted ping-pong of evaluati
 
 ## Examples
 
-## HTML window example
+### HTML window example
 
 This example displays current scene title in a floating HTML window, and logs success whenever that happens.
 
@@ -180,7 +180,7 @@ Beat.custom = {
 }
 ```
 
-## Asset files
+### Asset files
 
 HTML files can be saved as assets in your plugin container folder, and then stored into a string variable.
 
@@ -190,7 +190,7 @@ Beat.htmlWindow(ui, 600, 500, function () { Beat.end(); })
 ```
 
 
-## Saving window position on screen
+### Saving & recalling window frame
 
 You can store the window position, so that when the plugin is opened next time, it shows at the same position.
 
@@ -201,7 +201,6 @@ htmlWindow = Beat.htmlWindow(html, 800, 600, function () {
     Beat.setUserDefault("frame", frame)
     Beat.end()
 })
-```
 
 // Fetch plugin position from user defaults AFTER it was already opened.
 // If a position was saved, set window frame accordingly.
