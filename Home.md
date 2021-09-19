@@ -18,7 +18,6 @@ If you are planning on creating your own plugins and are confused by this docume
 * [[Accessing the editor]]
 * [[Modal windows and prompts]]
 * [[Displaying HTML content]]
-  * [[Standalone windows]]
 * [[Resident plugins & listeners]]
 * [[File access]]
 * Advanced
