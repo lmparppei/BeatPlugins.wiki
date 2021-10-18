@@ -16,9 +16,9 @@ This illustrates the basic idea. First, fetch and store the data you are plannin
 Anything related to editor content (selection ranges, substrings of the text) is considered synchronous, so be careful to actually fetch the data first. Using main thread from a background task can sometimes even cause the app to crash.
 
 ```javascript
-// Load any required data
-const scenes = Beat.scenes()
-const lines = Beat.lines()
+// Load any required data and make copies of the arrays, so they won't be mutated while processing them
+const scenes = [...Beat.scenes()]
+const lines = [...Beat.lines()]
 
 // Dispatch to a background thread
 Beat.dispatch(function () {
