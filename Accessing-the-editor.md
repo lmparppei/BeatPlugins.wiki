@@ -11,7 +11,22 @@ Once you manipulate the document, your changes will get parsed immediately. Note
 `Beat.setSelectedRange(location, length)` – set user selection (make sure you don't go out of range)  
 `Beat.scrollTo(index)` – scroll to character index  
 `Beat.scrollToScene(scene)` – scroll to a scene object  
-`Beat.scrollToLine(line)` – scroll to a line object  
+`Beat.scrollToLine(line)` – scroll to a line object 
+
+## Formatting
+
+`Beat.reformat(line)` — reformat a single line in the screenplay  
+`Beat.reformatRange(location, length)` — reformat a range  
+
+## Highlighting Text
+
+You can temporarily change both text foreground and background color. 
+
+`Beat.textBackgroundHighlight("#000000", location, length)` - set text background color  
+`Beat.textHighlight("#000000", location, length)` - set foreground color  
+
+The highlights will disappear when the line is reformatted (for example when the user edits the affected line). You can remove any unused and useless highlights after you are done by forcing reformat: `Beat.reformatRange(location, length)`.
+
 
 ## Examples
 
