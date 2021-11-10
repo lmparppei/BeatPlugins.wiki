@@ -105,10 +105,13 @@ Beat.modal({
 
 ### Document-specific settings
 
-`Beat.getDocumentSetting("setting name")` – get a document setting  
-`Beat.setDocumentSetting("setting name", value)` – set a document setting  
+`Beat.getDocumentSetting("setting name")` – get a document-specific setting for current plugin  
+`Beat.setDocumentSetting("setting name", value)` – set a document-specific setting for current plugin  
 
-Note: If you *really* know what you are doing, you *can* access those using `Beat.setRawDocumentSetting()` and `Beat.getRawDocumentSetting()`. Open a Fountain file created by Beat and see the JSON block at the end of the file, to get a clue about the values.
+You are only able to set plugin-specific document settings with these methods. If you *really* know what you are doing, you can access the actual document settings. Other plugins are able to access these settings, too, but be sure not to overwrite any required settings. Open a Fountain file created by Beat and see the JSON block at the end of the file, to get a clue about the values. 
+
+`Beat.setRawDocumentSetting("setting name", value)` — set a document-specific setting  
+`Beat.getRawDocumentSetting()` — get a document-specific setting  
 
 
 ## Listen to changes in document
