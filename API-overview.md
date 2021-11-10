@@ -18,7 +18,7 @@ The easiest way to debug your plugin code is to do it using the plugin console.
 `Beat.currentLine` — line which has the caret  
 `Beat.setColorForScene(scene, color)` — set color for a scene object (use `"none"` to remove any existing color)  
 
-## Navigate Through The Document
+## Navigating Through The Document
 
 *See [[Accessing the editor]]*
 
@@ -27,6 +27,16 @@ The easiest way to debug your plugin code is to do it using the plugin console.
 `Beat.scrollTo(index)` – scroll to character index  
 `Beat.scrollToScene(scene)` – scroll to a scene object  
 `Beat.scrollToLine(line)` – scroll to a line object  
+
+## Formatting 
+
+`Beat.reformat(line)` — reformat a single line in the screenplay  
+`Beat.reformatRange(location, length)` — reformat a range  
+
+## Highlighting Text
+
+`Beat.textBackgroundHighlight("#000000", location, length)` - set text background color  
+`Beat.textHighlight("#000000", location, length)` - set foreground color  
 
 
 ## Modal windows and prompts
