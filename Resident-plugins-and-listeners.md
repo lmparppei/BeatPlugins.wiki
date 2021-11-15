@@ -10,7 +10,7 @@ Update methods have to be **very** efficient to not slow down the core app.
 
 Runs whenever the screenplay is edited, and receives location and length of the latest change.
 
-```
+```javascript
 Beat.onTextChange(
     function (location, length) {
         Beat.log("Edited at " + location + " (length: " + length +")")
@@ -22,7 +22,7 @@ Beat.onTextChange(
 
 You can listen to selection changes with `setSelectionUpdate()`. Note that this method is also run when the text changes. Make your update method as snappy as possible.
 
-```
+```javascript
 Beat.onSelectionChange(
     function (location, length) {
         Beat.log("Selection changed to " + location + "/" + length)
@@ -34,7 +34,7 @@ Beat.onSelectionChange(
 
 `onOutlineChange()` fires when a scene is added — or something is edited on the edge of a scene.
 
-```
+```javascript
 Beat.onOutlineChange(
     function (...outline) {
         for (let i=0; i < outline.length; i++) {
@@ -52,7 +52,7 @@ This should only be used for updating something in your UI. For example, if you 
 
 **NOTE**: Index is valid **ONLY** for the full outline (`Beat.outline()`) 
 
-```
+```javascript
 const scenes = Beat.outline()
 Beat.onSceneIndexUpdate(
     function (sceneIndex) {
@@ -67,7 +67,7 @@ If you are listening to text changes and would like to make changes to the text 
 
 To avoid strange loops, you can disable the listeners when needed:  
 
-```
+```javascript
 Beat.onTextChange(function (len, loc) {
     Beat.onTextChangeDisabled = true
     Beat.replaceRange(0,0, "Hello World! ")
@@ -77,7 +77,7 @@ Beat.onTextChange(function (len, loc) {
 
 Property names for disabling change listeners correspond to their setter methods. 
 
-```
+```javascript
 Beat.onTextChangeDisabled = true/false
 Beat.onOutlineChangeDisabled = true/false
 Beat.onSelectionChangeDisabled = true/false
