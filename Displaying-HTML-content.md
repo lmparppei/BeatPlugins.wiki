@@ -110,7 +110,9 @@ Think of it as host/client situation: plugin is the host, HTML window is the cli
 
 To send data into an open window, use `Beat.runJS(evalString)` which evaluates a JavaScript code **string** in the window.
 
-If you want to run plugin code from inside an HTML window, you similarly need to send it to the plugin for evaluation using `Beat.call()`, ie. `Beat.call("Beat.log('Hello')")`. There are some quirks because of JavaScript scope and asynchronous communication. This is why you **can't** run plain functions through evaluation. For example, this **WILL NOT WORK**:
+If you want to run plugin code from inside an HTML window, you similarly need to send it to the plugin for evaluation using `Beat.call()`, ie. `Beat.call("Beat.log('Hello')")`. There are some quirks because of JavaScript scope and asynchronous communication. This is why you **can't** run plain functions through evaluation.
+
+For example, this _**WILL NOT WORK**_:
 
 HTML:  
 ```html
