@@ -2,7 +2,7 @@ Most plugin API methods are wrappers for the parser associated with current docu
 
 Parser of the host document can be accessed through `Beat.currentParser`:  
 
-```
+```javascript
 let parser = Beat.currentParser
 for (let line of parser.lines) {
     //...
@@ -11,7 +11,7 @@ for (let line of parser.lines) {
 
 You can also create a new, static parser to parse external Fountain files, and access its line and scene objects.
 
-```
+```javascript
 let parser = Beat.parser(stringToParse)
 
 for (let line of parser.lines) {
