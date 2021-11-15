@@ -18,7 +18,9 @@ Any changes you make are directly represented in the `Line` objects. That's why 
 
 **PLEASE NOTE:** You can't just make changes to the line string objects. Every change to the screenplay has to go through the parser, which means using `Beat.addString`, `Beat.replaceRange` etc. to change the document. Never change the values, just read them.
 
-`Beat.lines()` array contains all the lines in the script as objects. This is not a copy of the array, but the actual line array from parser. A line object contains multiple values, including but not limited to:
+`Beat.lines()` array contains all the lines in the script as objects. This is not a copy of the array, but the actual line array from parser.
+
+A line object contains multiple values, including but not limited to:
 
 `line.string` — string content  
 `line.position` — starting index of line  
