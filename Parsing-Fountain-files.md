@@ -21,7 +21,7 @@ for (let line of parser.lines) {
 
 ## Parser methods
 
-There are some property/method inconsistencies between the "overlaying" Beat parser API and the core parser object. Most property names are the same, however.
+There are some property/method inconsistencies between the "overlaid" Beat parser API and the core parser object. Most notably, `.lines`, `.outline` and `.scenes` are properties and not functions. Most property/method names are still identical.
 
 `parser.lines` — line objects *(**note**: property, not a method)*  
 `parser.outline` — all scene objects, including synopsis lines and sections *(note: property, not a method)*  
