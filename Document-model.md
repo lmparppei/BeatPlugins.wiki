@@ -31,7 +31,7 @@ Any changes you make are directly represented in the `Line` objects. That's why 
 `line.stripFormatting()` – non-printing suff and any Fountain formatting removed  
 `line.omitted`— true/false  
 `line.note` — if the line is a note (wrapped in `[[]]`), true/false  
-`line.clone()` — make a copy of the line into memory  
+`line.clone()` — make a copy of the line, detached from the parser  
 
 Iterate through lines:
 ```
