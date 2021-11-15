@@ -108,14 +108,17 @@ You can run any regular JavaScript inside HTML panel/window, but **NOT** your no
 
 Think of it as host/client situation: plugin is the host, HTML window is the client. Communication is handled using strings containing JavaScript code. HTML window provides couple of methods for this.
 
-To send data into an open window, use `Beat.runJS(evalString)` which evaluates a JavaScript code **string** in the window.
+To send data into an open window, use `Beat.runJS(evalString)`. It evaluates a **string** containing JavaScript code inside the HTML page.
 
-If you want to run plugin code from inside an HTML window, you similarly need to send it to the plugin for evaluation using `Beat.call()`, ie. `Beat.call("Beat.log('Hello')")`. There are some quirks because of JavaScript scope and asynchronous communication. This is why you **can't** run plain functions through evaluation.
+If you want to run plugin code from inside an HTML window, you similarly need to send it to the plugin for evaluation using `Beat.call()`. For example: `Beat.call("Beat.log('Hello')")`.
+
+There are some quirks because of JavaScript scope and asynchronous communication. This is why you **can't** run plain functions through evaluation.
 
 For example, this _**WILL NOT WORK**_:
 
 HTML:  
 ```html
+<!-- This won't work: -->
 <script>Beat.call("hello()");</script>
 ```
 
@@ -139,6 +142,7 @@ Beat.custom = {
 
 HTML:  
 ```html
+<!-- This WILL work: -->
 <script>Beat.call("Beat.custom.hello()");</script>
 ```
 
