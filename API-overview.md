@@ -35,8 +35,8 @@ The easiest way to debug your plugin code is to do it using the plugin console.
 
 ## Highlighting Text
 
-`Beat.textBackgroundHighlight("#000000", location, length)` - set text background color  
-`Beat.textHighlight("#000000", location, length)` - set foreground color  
+`Beat.textBackgroundHighlight("#000000", location, length)` – set text background color  
+`Beat.textHighlight("#000000", location, length)` – set foreground color  
 
 
 ## Modal windows and prompts
