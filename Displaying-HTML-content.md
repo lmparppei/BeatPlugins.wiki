@@ -164,6 +164,7 @@ let htmlContent = "<b>Current Scene</b>\
                        function setTitle(string) {\
                        	   var element = document.getElementById('sceneTitle');\
                            element.innerHTML = string\
+                           Beat.call('Beat.custom.success()')\
                        }\
                    </script>"
 
