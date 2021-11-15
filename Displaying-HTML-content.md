@@ -127,7 +127,7 @@ function hello() {
 **Instead**, To call a custom function from inside the HTML, you need to register a custom `Beat` object.
 
 Plugin:  
-```
+```javascript
 Beat.custom = {
     hello: function () {
         Beat.alert("Hello World!")
@@ -136,7 +136,7 @@ Beat.custom = {
 ```
 
 HTML:  
-```
+```html
 <script>Beat.call("Beat.custom.hello()");</script>
 ```
 
