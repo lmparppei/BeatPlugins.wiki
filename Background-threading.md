@@ -2,12 +2,12 @@ While running a resident plugin (ie. something with either `onTextChange`, `onSe
 
 You can use `Beat.dispatch()` to run a background worker, and then `Beat.dispatch_sync()` to return its results to main thread.
 
-`Beat.dispatch(function)` — run a function in a background thread  
-`Beat.dispatch_sync(function)` — run a function in the main thread  
+`Beat.async(function)` — run a function in a background thread  
+`Beat.sync(function)` — run a function in the main thread  
  
-*Note*: These methods will be renamed as `Beat.async()` and `Beat.sync()`. The old names will still work, but will be undocumented.
+*Note*: These methods used to be called `Beat.dispatch()` and `Beat.dispatch_sync()`. The old names still work, but will be undocumented.
 
-**WARNING:** You CANNOT call anything UI-related from a background thread. Be sure to fetch any required synchronous data (such as selected range, scenes, lines etc.) before entering a background thread. **Never** access anything synchronous while processing something in the background, or you might risk crashing the app.
+**WARNING:** NEVER call anything UI-related from a background thread. Everything that has to do with the actual editor or UI is synchronous. Be sure to fetch any required synchronous data (such as selected range, scenes, lines etc.) before entering a background thread. **Never** access anything synchronous while processing something in the background, or you might risk crashing the app.
 
 Using background threads in plugins is highly experimental and unrecommended, but I can't stop you anymore. Just be careful, dread lightly and **test** your code thoroughly.
 
