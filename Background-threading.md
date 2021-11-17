@@ -4,6 +4,8 @@ You can use `Beat.dispatch()` to run a background worker, and then `Beat.dispatc
 
 `Beat.dispatch(function)` — run a function in a background thread  
 `Beat.dispatch_sync(function)` — run a function in the main thread  
+ 
+*Note*: These methods will be renamed as `Beat.async()` and `Beat.sync()`. The old names will still work, but will be undocumented.
 
 **WARNING:** You CANNOT call anything UI-related from a background thread. Be sure to fetch any required synchronous data (such as selected range, scenes, lines etc.) before entering a background thread. **Never** access anything synchronous while processing something in the background, or you might risk crashing the app.
 
