@@ -11,14 +11,18 @@
 
 If you want your plugin to be distributed, you should add a block of information at the beginning of your file:
 
-```
+```markdown
 /*
 
 Name: Plugin Name
 Copyright: Copyright Holder
-Description: A short description of what the plugin does
+Description: Single line description of what the plugin does
 Version: 1.0
 Type: Plugin Type
+
+<Description>
+	<p>Simple HTML description for Plugin Library</p>
+</Description>
 
 */
 ```
