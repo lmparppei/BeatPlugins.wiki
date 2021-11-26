@@ -18,7 +18,21 @@ The easiest way to debug your plugin code is to do it using the plugin console.
 `Beat.currentLine` — line which has the caret  
 `Beat.setColorForScene(scene, color)` — set color for a scene object (use `"none"` to remove any existing color)  
 
-Line types:  
+### Line objects
+
+`line.string` — string content  
+`line.position` — starting index of line  
+`line.textRange` — range of the line (`{ location: ..., range: ... }`)  
+`line.range` — full location and length INCLUDING line break  
+`line.type` — returns an integer value, matches `Beat.type` values (valid types listed later)  
+`line.typeAsString()` — returns type as string (valid line type strings listed later)   
+`line.isTitlePage()` — true/false  
+`line.isInvisible()` — true/false  
+`line.cleanedString()` — non-printing stuff removed  
+`line.stripFormatting()` – non-printing suff and any Fountain formatting removed  
+`line.omitted`— true/false  
+`line.note` — if the line is a note (wrapped in `[[]]`), true/false  
+`line.clone()` — make a copy of the line, detached from the parser  
 
 ## Navigating Through The Document
 
