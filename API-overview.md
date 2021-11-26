@@ -18,6 +18,8 @@ The easiest way to debug your plugin code is to do it using the plugin console.
 `Beat.currentLine` — line which has the caret  
 `Beat.setColorForScene(scene, color)` — set color for a scene object (use `"none"` to remove any existing color)  
 
+Line types:  
+
 ## Navigating Through The Document
 
 *See [[Accessing the editor]]*
