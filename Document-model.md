@@ -32,8 +32,8 @@ A line object contains multiple values, including but not limited to:
 `line.typeAsString()` — returns type as string, "Heading" / "Action" / "Dialogue" / "Parenthetical" etc.  
 `line.isTitlePage()` — true/false  
 `line.isInvisible()` — true/false  
-`line.cleanedString()` — non-printing stuff removed  
-`line.stripFormatting()` – non-printing suff and any Fountain formatting removed  
+`line.cleanedString()` — string with non-printing stuff removed  
+`line.stripFormatting()` – string with non-printing stuff and any Fountain formatting removed  
 `line.omitted`— true/false  
 `line.note` — if the line is a note (wrapped in `[[]]`), true/false  
 `line.clone()` — make a copy of the line, detached from the parser  
