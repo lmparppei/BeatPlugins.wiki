@@ -60,6 +60,47 @@ for (const line of Beat.lines()) {
 }  
 ``` 
 
+#### Valid line types
+
+**Note:** These values are available from Beat 1.92.2 onwards.  
+
+You can either get the line type using `line.typeAsString()`, which returns a human-readable version of the type, such as `"Heading"`, `"Character"`, `"Action"` etc., or using `line.type` which is an integer value.
+
+Integer values can be matched against `Beat.type`:
+
+```javascript
+if (line.type == Beat.type.action) { }
+```
+
+Valid line types:  
+
+`Beat.type.empty` — empty line  
+`Beat.type.action` — action  
+
+`Beat.type.character` — character cue  
+`Beat.type.parenthetical` — parenthetical line  
+`Beat.type.dialogue` — dialogue  
+`Beat.type.dualDialogueCharacter` — dual dialogue character cue  
+`Beat.type.dualDialogueParenthetical` — dual dialogue parenthetical line  
+`Beat.type.dualDialogue` — dual dialogue  
+
+`Beat.type.transition` — transition  
+`Beat.type.lyrics` — lyrics  
+`Beat.type.pageBreak` — forced page break (`===`)   
+`Beat.type.centered` — centered text (`> text <`)
+
+`Beat.type.synopsis` — synopsis line (`= Synopsis`)  
+`Beat.type.section` — section (`# Section`)  
+
+Title page types:
+
+`Beat.type.titlePageTitle` — Title  
+`Beat.type.titlePageAuthor` — Author  
+`Beat.type.titlePageCredit` — Credit *("by", "par" etc.)*  
+`Beat.type.titlePageSource` — Source (based on)  
+`Beat.type.titlePageContact` — Contact info  
+`Beat.type.titlePageDraftDate` — Draft date  
+`Beat.type.titlePageUnknown` — A custom title page field  
 
 ### Scenes
 
