@@ -24,14 +24,14 @@ The easiest way to debug your plugin code is to do it using the plugin console.
 `line.position` — starting index of line  
 `line.textRange` — range of the line (`{ location: ..., range: ... }`)  
 `line.range` — full location and length INCLUDING line break  
-`line.type` — returns an integer value, matches `Beat.type` values (valid types listed later)  
-`line.typeAsString()` — returns type as string (valid line type strings listed later)   
+`line.type` — returns an integer value, matches `Beat.type` values (see [[Document model]] for valid types)    
+`line.typeAsString()` — returns type as string (see [[Document model]] for valid type strings)   
 `line.isTitlePage()` — true/false  
 `line.isInvisible()` — true/false  
 `line.cleanedString()` — non-printing stuff removed  
 `line.stripFormatting()` – non-printing suff and any Fountain formatting removed  
-`line.omitted`— true/false  
-`line.note` — if the line is a note (wrapped in `[[]]`), true/false  
+`line.omitted`— true/false, check if the line is inside an omitted block (`/* */`)  
+`line.note` — true/false, check if the line is completely a note (wrapped in `[[]]`)  
 `line.clone()` — make a copy of the line, detached from the parser  
 
 ## Navigating Through The Document
