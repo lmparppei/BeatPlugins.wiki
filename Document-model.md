@@ -45,10 +45,10 @@ for (const line of Beat.lines()) {
 }  
 ``` 
 
-Finding out line type (**NOTE:** Only available in Beat 1.92.2)  
+Finding out line type 
 ```javascript
 for (const line of Beat.lines()) {  
-    // New method for finding out line type
+    // New method for finding out line type (**NOTE:** Only available in Beat 1.92.2)  
     if (line.type == Beat.type.heading) {
         // This line is a scene heading
     }
