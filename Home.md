@@ -20,6 +20,7 @@ If you are planning on creating your own plugins and are confused by this docume
 * [[Displaying HTML content]]
 * [[Resident plugins and listeners]]
 * [[File access]]
+* [[Paginator]]
 * Advanced
   * [[Parsing Fountain files]]
   * [[Background threading]]
