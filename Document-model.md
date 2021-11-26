@@ -84,7 +84,8 @@ for (const scene of Beat.outline()) {
 
 Iterate through **scenes only**:  
 ```javascript
-for (const scene of Beat.scenes()) {
+const scenes = Beat.scenes()
+for (const scene of scenes) {
     // ...
 }
 ```
@@ -92,7 +93,7 @@ for (const scene of Beat.scenes()) {
 **NOTE**: Avoid calling `Beat.scenes()` and `Beat.outline()` too often. Both build the whole outline from scratch and can slow down your performance. If possible, save the structure into a variable in the beginning: `const scenes = Beat.scenes()`
   
 
-### Paginator
+## Paginator
 
 You can calculate page lengths for lines using the paginator. It can return either a number of pages used, or page length in eights. By default, paginator uses page size (A4/US Letter) from the print dialog.
 
