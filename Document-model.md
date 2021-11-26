@@ -36,10 +36,27 @@ A line object contains multiple values, including but not limited to:
 `line.note` — if the line is a note (wrapped in `[[]]`), true/false  
 `line.clone()` — make a copy of the line, detached from the parser  
 
+#### Examples
+
 Iterate through lines:
-```
+```javascript
 for (const line of Beat.lines()) {  
     // Do something  
+}  
+``` 
+
+Finding out line type (**NOTE:** Only available in Beat 1.92.2)  
+```javascript
+for (const line of Beat.lines()) {  
+    // New method for finding out line type
+    if (line.type == Beat.type.heading) {
+        // This line is a scene heading
+    }
+
+    // Classic, string-based method
+    if (line.typeAsString() == "Character") {
+        // This line is a character cue
+    }
 }  
 ``` 
 
@@ -55,16 +72,18 @@ for (const line of Beat.lines()) {
 `scene.storylines` — storylines for the scene  
 `scene.sectionDepth` – depth of a section element  
 `scene.typeAsString()` — scene type (heading, section, synopse)  
-    
+
+#### Examples
+
 Iterate through the outline (includes sections and synopsis markers):  
-```
+```javascript
 for (const scene of Beat.outline()) {
     // ...
 }
 ```
 
 Iterate through **scenes only**:  
-```
+```javascript
 for (const scene of Beat.scenes()) {
     // ...
 }
@@ -85,7 +104,7 @@ You can calculate page lengths for lines using the paginator. It can return eith
 
 Calculate individual scene lengths in eights:
 
-```
+```javascript
 const paginator = Beat.paginator() // Create new paginator instance
 const scenes = Beat.scenes()
 
