@@ -75,9 +75,9 @@ if (line.type == Beat.type.action) { }
 ```
 
 ### Valid line types 
-
-`Beat.type.empty` — empty line  
-`Beat.type.action` — action  
+|Type|Type as String|explanation|
+|`Beat.type.empty`|Empty|empty line|
+|`Beat.type.action`|Action|action|
 
 `Beat.type.character` — character cue  
 `Beat.type.parenthetical` — parenthetical line  
