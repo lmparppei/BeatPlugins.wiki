@@ -64,7 +64,7 @@ for (const line of Beat.lines()) {
 
 ### Line types
 
-**Note:** These values are available from Beat 1.92.2 onwards.  
+**Note:** `Beat.type` is only available from Beat 1.92.2 onwards.  
 
 You can either get the line type using `line.typeAsString()`, which returns a human-readable version of the type, such as `"Heading"`, `"Character"`, `"Action"` etc., or using `line.type` which is an integer value.
 
@@ -74,7 +74,7 @@ Integer values can be matched against `Beat.type`:
 if (line.type == Beat.type.action) { }
 ```
 
-Valid line types:  
+### Valid line types 
 
 `Beat.type.empty` — empty line  
 `Beat.type.action` — action  
@@ -94,7 +94,7 @@ Valid line types:
 `Beat.type.synopsis` — synopsis line (`= Synopsis`)  
 `Beat.type.section` — section (`# Section`)  
 
-Title page types:
+#### Title page types:
 
 `Beat.type.titlePageTitle` — Title  
 `Beat.type.titlePageAuthor` — Author  
