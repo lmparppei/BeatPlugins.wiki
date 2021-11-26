@@ -26,7 +26,8 @@ A line object contains multiple values, including but not limited to:
 `line.position` — starting index of line  
 `line.textRange` — range of the line (`{ location: ..., range: ... }`)  
 `line.range` — full location and length INCLUDING line break  
-`line.typeAsString()` — "Heading" / "Action" / "Dialogue" / "Parenthetical" etc.  
+`line.type` — returns an integer value, matches `Beat.type` values  
+`line.typeAsString()` — returns type as string, "Heading" / "Action" / "Dialogue" / "Parenthetical" etc.  
 `line.isTitlePage()` — true/false  
 `line.isInvisible()` — true/false  
 `line.cleanedString()` — non-printing stuff removed  
