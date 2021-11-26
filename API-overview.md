@@ -10,9 +10,9 @@ The easiest way to debug your plugin code is to do it using the plugin console.
 
 *See [[Document model]]*
 
-`Beat.lines()` – all line objects in the script  
-`Beat.scenes()` – scene objects  
-`Beat.outline()` – all outline objects, including synopsis & heading markers  
+`Beat.lines()` – all `Line` objects in the script  
+`Beat.outline()` – all outline objects (`OutlineScene`), including synopsis lines and sections  
+`Beat.scenes()` – only scene objects (`OutlineScene` with `heading` type)  
 `Beat.linesForScene(scene)` – lines for a specified scene  
 `Beat.getText()` — whole document as string  
 `Beat.currentLine` — line which has the caret  
