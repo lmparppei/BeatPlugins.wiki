@@ -12,9 +12,9 @@ You **cannot** add text by manipulating these objects, and the plugin API won't 
 
 Any changes you make are directly represented in the `Line` objects. That's why you can iterate through lines, make changes on the run, and the positions are kept up to date during iteration, as long as you don't add multiple lines.
   
-## Accessing parsed content
+# Accessing parsed content
 
-### Lines
+## Lines
 
 **PLEASE NOTE:** You can't just make changes to the line string objects. Every change to the screenplay has to go through the parser, which means using `Beat.addString`, `Beat.replaceRange` etc. to change the document. Never change the values, just read them.
 
@@ -36,7 +36,7 @@ A line object contains multiple values, including but not limited to:
 `line.note` — if the line is a note (wrapped in `[[]]`), true/false  
 `line.clone()` — make a copy of the line, detached from the parser  
 
-#### Examples
+### Examples
 
 Iterate through lines:
 ```javascript
@@ -60,7 +60,7 @@ for (const line of Beat.lines()) {
 }  
 ``` 
 
-#### Valid line types
+### Line types
 
 **Note:** These values are available from Beat 1.92.2 onwards.  
 
@@ -102,7 +102,7 @@ Title page types:
 `Beat.type.titlePageDraftDate` — Draft date  
 `Beat.type.titlePageUnknown` — A custom title page field  
 
-### Scenes
+## Scenes
 
 `scene.line` – line object which begins the scene (ie. heading)  
 `scene.position` — starting index  
@@ -114,7 +114,7 @@ Title page types:
 `scene.sectionDepth` – depth of a section element  
 `scene.typeAsString()` — scene type (heading, section, synopse)  
 
-#### Examples
+### Examples
 
 Iterate through the outline (includes sections and synopsis markers):  
 ```javascript
@@ -134,29 +134,3 @@ for (const scene of scenes) {
 **NOTE**: Avoid calling `Beat.scenes()` and `Beat.outline()` too often. Both build the whole outline from scratch and can slow down your performance. If possible, save the structure into a variable in the beginning: `const scenes = Beat.scenes()`
   
 
-## Paginator
-
-You can calculate page lengths for lines using the paginator. It can return either a number of pages used, or page length in eights. By default, paginator uses page size (A4/US Letter) from the print dialog.
-
-`const paginator = Beat.paginator()` — create a new paginator instance  
-`paginator.paginateLines(lines)` — paginate given lines  
-`paginator.numberOfPages` — full number of pages  
-`paginator.lengthInEights` — page length in eights, returns `[fullPages, eights]`  
-`paginator.setPageSize(0)` — set page size, `0` for A4, `1` for US Letter  
-
-Calculate individual scene lengths in eights:
-
-```javascript
-const paginator = Beat.paginator() // Create new paginator instance
-const scenes = Beat.scenes()
-
-for (const scene of scenes) {
-    const lines = Beat.linesForScene(scene)
-    paginator.paginateLines(lines)
-    
-    let eights = paginator.lengthInEights() // Returns [pages, eights]
-}
-``` 
-
-**NOTE**: Plan is to deprecate the current paginator as soon as possible. This can be either next week or two years from now. Future paginator will still have the same methods and keywords, and I'll try to keep it backwards-compatible.
-  
