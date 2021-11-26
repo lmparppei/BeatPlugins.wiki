@@ -5,7 +5,7 @@ Beat parser uses `Line` and `Scene` objects to store the screenplay content. To 
 You **cannot** add text by manipulating these objects, and the plugin API won't let you do that, either, as the values are read-only. If you want to add, remove or replace some text in the screenplay, you will need to add it manually using indexes.
 
 
-## Manipulating plain-text content
+# Manipulating plain-text content
 
 `Beat.addString(String, index)` – add string at some index  
 `Beat.replaceRange(index, length, string)` – replace a range with a string (which can be empty to remove text)  
@@ -14,9 +14,11 @@ Any changes you make are directly represented in the `Line` objects. That's why 
   
 # Accessing parsed content
 
+At the heart of Beat is the parser. You should always look at the parsed content before making any changes to the document.
+
 ## Lines
 
-**PLEASE NOTE:** You can't just make changes to the line string objects. Every change to the screenplay has to go through the parser, which means using `Beat.addString`, `Beat.replaceRange` etc. to change the document. Never change the values, just read them.
+**PLEASE NOTE:** You can't just make changes to the line string objects. Every change to the screenplay has to go through the parser, which means using `Beat.addString`, `Beat.replaceRange` etc. to change the document. These values are **READ-ONLY**, so just read them.
 
 `Beat.lines()` array contains all the lines in the script as objects. This is not a copy of the array, but the actual line array from parser.
 
