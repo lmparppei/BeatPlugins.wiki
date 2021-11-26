@@ -75,35 +75,33 @@ if (line.type == Beat.type.action) { }
 ```
 
 ### Valid line types 
+
+**Note:** There are some discrepancies between `Beat.type` and `.typeAsString()` because of legacy reasons. 
+
 | Type | Type as String | Explanation |
 |------|----------------|-------------|
 | `Beat.type.empty` | Empty | empty line |
 | `Beat.type.action` | Action | action |
-
-`Beat.type.character` — character cue  
-`Beat.type.parenthetical` — parenthetical line  
-`Beat.type.dialogue` — dialogue  
-`Beat.type.dualDialogueCharacter` — dual dialogue character cue  
-`Beat.type.dualDialogueParenthetical` — dual dialogue parenthetical line  
-`Beat.type.dualDialogue` — dual dialogue  
-
-`Beat.type.transition` — transition  
-`Beat.type.lyrics` — lyrics  
-`Beat.type.pageBreak` — forced page break (`===`)   
-`Beat.type.centered` — centered text (`> text <`)
-
-`Beat.type.synopsis` — synopsis line (`= Synopsis`)  
-`Beat.type.section` — section (`# Section`)  
-
-#### Title page types:
-
-`Beat.type.titlePageTitle` — Title  
-`Beat.type.titlePageAuthor` — Author  
-`Beat.type.titlePageCredit` — Credit *("by", "par" etc.)*  
-`Beat.type.titlePageSource` — Source (based on)  
-`Beat.type.titlePageContact` — Contact info  
-`Beat.type.titlePageDraftDate` — Draft date  
-`Beat.type.titlePageUnknown` — A custom title page field  
+| `Beat.type.character` | Character | character cue |
+| `Beat.type.parenthetical` | Parenthetical | parenthetical line |
+| `Beat.type.dialogue` | Dialogue | dialogue |
+| `Beat.type.dualDialogueCharacter` | DD Character | dual dialogue character cue |
+| `Beat.type.dualDialogueParenthetical` | DD Parenthetical | dual dialogue parenthetical line |
+| `Beat.type.dualDialogue` | DD Dialogue | dual dialogue |
+| `Beat.type.transition` | Transition | transition |
+| `Beat.type.lyrics` | Lyrics | lyrics  |
+| `Beat.type.pageBreak` | Page Break | forced page break (`===`)  |
+| `Beat.type.centered` | Centered | centered text (`> text <`) |
+| `Beat.type.synopsis` | Synopse | synopsis line (`= Synopsis`) |  
+| `Beat.type.section` | Section | section (`# Section`) |
+| **Title page types:** |
+| `Beat.type.titlePageTitle` | Title Page Title | title  |
+| `Beat.type.titlePageAuthor` | Title Page Author | author |
+| `Beat.type.titlePageCredit` | Title Page Credit | credit *("by", "par" etc.)*  |
+| `Beat.type.titlePageSource` | Title Page Source | source (based on)  |
+| `Beat.type.titlePageContact` | Title Page Contact | contact info  |
+| `Beat.type.titlePageDraftDate` | Title Page Draft Date | draft date  |
+| `Beat.type.titlePageUnknown` | Title Page Unknown | custom title page field  |
 
 ## Scenes
 
