@@ -1,4 +1,4 @@
-**Note:** Available from Beat 1.92.3
+**Note:** Available from Beat 1.92.2
 
 `Beat.printHTML(htmlString, settings)`
 
