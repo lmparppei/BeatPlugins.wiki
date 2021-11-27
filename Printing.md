@@ -10,14 +10,17 @@ For now, `settings` has only two values:
 
 ## Examples
 
-Full implementation:
+Import a HTML file from inside the plugin folder and print it:
 ```javascript
-Beat.printHTML(htmlString, {
+const html = Beat.assetAsString("somefile.html")
+
+Beat.printHTML(html, {
     orientation: "landscape", // default is portrait
     paperSize: "a4" // default SHOULD be document setting
 }, function() {
     // Optional callback
 })
+```
 
 Bare-bones printing:
 ```javascript
