@@ -237,3 +237,7 @@ Beat.onSceneIndexChangeDisabled = true/false
 `parser.lineAtIndex(index)` — get line item at given character index  
 `parser.sceneAtIndex(index)` — get outline item at given character index  
 
+## Checking compatibility
+
+`Beat.compatibleWith(versionString)` — see if the user is running a compatible version of Beat  
+
