@@ -211,11 +211,11 @@ Beat.onSceneIndexChangeDisabled = true/false
 `Beat.saveFile(extension, function (filePath) { })` – displays a save dialog and returns the path to callback  
 `Beat.writeToFile(path, content)` – write a string to path
 
-### Printing
+## Printing
 
 *See [[Printing]]*
 
-`Beat.printHTML(htmlString, settings)` — prints out a pure HTML document
+`Beat.printHTML(htmlString, settings)` — prints out a pure HTML document  
 
 ## Background threading
 
