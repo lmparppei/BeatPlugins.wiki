@@ -11,7 +11,7 @@
 
 If you want your plugin to be distributed, you should add a block of information at the beginning of your file:
 
-```markdown
+```html
 /*
 
 Name: Plugin Name
