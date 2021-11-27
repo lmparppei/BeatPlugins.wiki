@@ -8,13 +8,18 @@ For now, `settings` has only two values:
 `orientation` — either `"landscape"` or `"portrait"` (default)  
 `paperSize`: — either `"us letter"` or `"a4"` (default)  
 
-## Example
+## Examples
 
+Full implementation:
 ```javascript
-Beat.printHTML("<h1>Hello!</h1>", {
+Beat.printHTML(htmlString, {
     orientation: "landscape", // default is portrait
     paperSize: "a4" // default SHOULD be document setting
 }, function() {
     // Optional callback
 })
+
+Bare-bones printing:
+```javascript
+Beat.printHTML("<h1>Hello World!</h1>")
 ```
