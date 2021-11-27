@@ -10,6 +10,8 @@ For now, `settings` has only two values:
 `orientation` — either `"landscape"` or `"portrait"` (default)  
 `paperSize`: — either `"us letter"` or `"a4"` (default)  
 
+## Example
+
 ```javascript
 Beat.printHTML("<h1>Hello!</h1>", {
     orientation: "landscape", // default is portrait
