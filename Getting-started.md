@@ -26,10 +26,10 @@ let dialogue = Beat.prompt("Line of dialogue", "What should they say?", "Hello W
 if (!dialogue.length || !characterName.length) return;
 
 // Get the length of text
-let idx = Beat.getText().length
+let location = Beat.getText().length
 
 // Add a dialogue block at the end of document
-Beat.addString("\n\n" + characterName.toUpperCase() + "\n" + dialogue + "\n\n", idx)
+Beat.addString("\n\n" + characterName.toUpperCase() + "\n" + dialogue + "\n\n", location)
 
 // Show data in console
 Beat.log("Character name: " + characterName + "  Dialogue: " + dialogue)
