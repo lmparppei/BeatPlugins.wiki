@@ -21,6 +21,7 @@ If you are planning on creating your own plugins and are confused by this docume
 * [[Resident plugins and listeners]]
 * [[File access]]
 * [[Paginator]]
+* [[Printing]]
 * Advanced
   * [[Parsing Fountain files]]
   * [[Background threading]]
