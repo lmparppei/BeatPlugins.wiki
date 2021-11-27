@@ -19,6 +19,7 @@ Copyright: Copyright Holder
 Description: Single line description of what the plugin does
 Version: 1.0
 Type: Plugin Type
+Compatibility: 1.920
 
 <Description>
 	<p>Simple HTML description for Plugin Library</p>
@@ -28,6 +29,8 @@ Type: Plugin Type
 ```
 
 Version numbers should use **ONLY** numbers, and preferrably just a single dot, as in `1.1` or `2.12`. If a more recent version of the plugin is available in this repository, the Plugin Manager will show an option to update it.
+
+For `Compatibility`, always set the current version of Beat you are using. Current version can be found on both *About* dialog and on the starting menu when no documents are open.
 
 Allowed plugin types are `Tool`, `Export`, `Import` and `Standalone`. 
 
