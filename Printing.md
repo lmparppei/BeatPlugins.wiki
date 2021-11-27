@@ -1,10 +1,8 @@
-**Note:** Available from Beat 1.92.2
+***Note:** Available from Beat 1.92.2*
 
-`Beat.printHTML(htmlString, settings)`
+`Beat.printHTML(htmlString, settings, callback)`
 
-HTML documents can be printed from inside the plugin.
-
-Bear in mind that `htmlString` is handled as **pure HTML**. It has no stylization, no headers, no nothing. You will need to supply *everything* inside the single string, from CSS stylesheet to any required header data, including charset. Avoid using JavaScript for rendering, and preprocess the output as far as possible. If you want to have clean pagination, use CSS rules like `page-break-after` when needed.
+Bear in mind that `htmlString` is handled as **pure HTML**. It has no stylization, no headers, no nothing. You will need to provide **_everything_** inside the single HTML string, from CSS stylesheet to any required header data, including charset. Avoid using JavaScript for rendering, and preprocess the output as far as possible. If you want to have clean pagination, use CSS rules like `page-break-after` when needed.
 
 For now, `settings` has only two values:
 `orientation` — either `"landscape"` or `"portrait"` (default)  
@@ -16,5 +14,7 @@ For now, `settings` has only two values:
 Beat.printHTML("<h1>Hello!</h1>", {
     orientation: "landscape", // default is portrait
     paperSize: "a4" // default SHOULD be document setting
+}, function() {
+    // Optional callback
 })
 ```
