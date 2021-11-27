@@ -2,7 +2,7 @@
 
 `Beat.printHTML(htmlString, settings)`
 
-You can print HTML documents from inside the plugin.
+HTML documents can be printed from inside the plugin.
 
 Bear in mind that `htmlString` is handled as **pure HTML**. It has no stylization, no headers, no nothing. You will need to supply *everything*, from CSS stylesheet to any required header data, including charset. If you want to have clean pagination, use CSS rules like `page-break-after` when needed.
 
