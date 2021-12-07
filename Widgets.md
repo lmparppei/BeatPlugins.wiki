@@ -65,24 +65,29 @@ Create a simple widget with a checkbox and a button.
 ```javascript
 let widget = Beat.widget(60)
 
+// Create a new button object
+// Note that this is NOT added to the widget yet
 let button = Beat.button("Button", 
-	// Action runs when the button is clicked
-	function (title) {
-		Beat.log(title + " was clicked")
-	},
+    // Action runs when the button is clicked
+    function (title) {
+        Beat.log(title + " was clicked")
+    },
 
-	// Frame
-	{ x: 10, y: 0,  width: 100, height: 30 }
+    // Frame
+    { x: 10, y: 0,  width: 100, height: 30 }
 )
 
 let checkbox = Beat.checkbox("Enable that button",
-	function (checked) {		
-		if (checked) button.enabled = true
-		else button.enabled = false
-	},
+    function (checked) {
+        // Enable button when the checkbox is ticked
+        if (checked) button.enabled = true
+        else button.enabled = false
+    },
 
-	{ x: 10, y: 25, width: 100, height: 30 }
+    { x: 10, y: 25, width: 100, height: 30 }
 )
+
+// Set default value as checked
 checkbox.checked = true
 
 // Add both UI elements to the widget
