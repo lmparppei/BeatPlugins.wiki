@@ -1,14 +1,15 @@
 **NOTE:** Widgets are not yet available on the released version. This page is work in progress.
 
-Plugins can register a widget are into the sidebar. Widgets are visible on the fourth tab, when any active widgets are running.
+Plugins can register a widget are into the sidebar. Widgets are visible on the fourth tab, when any active widgets are running. Single plugin can only run **one** widget at a time.
 
 ## Widget object
 
-`const widget = Beat.widget(height)` — register a widget for the plugin  
+Creating a widget view for the plugin:
+```javascript
+const widget = Beat.widget(height)
+```
 
 Widgets can display either native UI elements, such as buttons and labels, or HTML content. Interacting with HTML content works like [[HTML Windows|Displaying HTML Content]], but native elements can be called right out of the plugin script.
-
-`widget.addElement(uiElement)` — add new UI element  
 
 ### Drawing graphics
 
@@ -41,6 +42,18 @@ widget.onDraw(function (frame) {
 
 ## UI Elements
 
+When adding UI elements to the widget, you first need to create a new UI element and then add it into the view.
+
+```javascript
+let button = Beat.button("Button",
+    function (element) {
+        // Do something when clicked
+    },
+    { x: 0, y: 0, width: 80, height: 20 }
+)
+widget.addElement(button)
+```
+
 ### Common methods
 
 Every UI object has a set of common methods.
@@ -49,28 +62,41 @@ Every UI object has a set of common methods.
 `element.setFrame(x, y, width, height)` — set position and size  
 `element.remove()` — remove the object from view  
 
-When creating a new UI element, you need to provide the action. It's a normal callback which is invoked when the element is either clicked, selected or its value is changed by the user.
+When creating a new UI element, you need to provide an action function. It's a normal callback which is invoked when the element is either clicked, selected or its value is changed by the user.
 
-### Button
+### Buttons
 
-`Beat.button(title, action, frame)` — returns a new button object  
+```javascript
+let button = Beat.button(title, action, frame)
+```
 
-`action` receives the button title.
+Action receives the button title when clicked.
 
-### Dropdown
+`button.title` — the title of button, can be changed during runtime  
 
-`let dropdown = Beat.dropdown(["Item Name", "Item Name 2", ...], action, frame)`
+### Dropdowns
 
-Action method is called whenever an item is selected. The action receives currently selected item name.
+```javascript
+let dropdown = Beat.dropdown(["Item Name", "Item Name 2", ...], action, frame)
+```
+
+Action is called whenever an item is selected. The action receives currently selected item name.
 
 `dropdown.selectItemWithTitle(title)` — select an item by title  
 `dropdown.selectItemAtIndex(index)` — select an item by its index  
+`dropdown.setItems([items])` — set dropdown items  
+`dropdown.addItem(item)` — add a single item into the dropdown  
 
-### Checkbox
+### Checkboxes
 
-`Beat.checkbox("Checkbox Label", function (checked, label), frame)` — returns a new checkbox object  
+```javascript
+let checkbox = Beat.checkbox("Checkbox Label", function (checked, label), frame)
+```
 
 Action receives both `checked` value (after being clicked) and label name.
+
+`checkbox.enabled` — when set to `false`, checkbox cannot be clicked  
+`checkbox.checked` — returns `true` if the box is ticked  
 
 
 ## Examples
