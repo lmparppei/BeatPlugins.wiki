@@ -96,3 +96,6 @@ widget.addElement(checkbox)
 
 ```
 
+Display simple chart with bars:
+```javascript
+```
