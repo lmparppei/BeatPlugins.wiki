@@ -15,14 +15,29 @@ Widgets can display either native UI elements, such as buttons and labels, or HT
 You can also register a custom drawing method. This method is called whenever the widget is redrawn.
 
 ```javascript
-widget.draw(function (frame) {
+widget.onDraw(function (frame) {
     widget.rectangle(x, y, width, height, color)
 });
 ```
 
-Available drawing methods:
-`widget.rectangle(x, y, width, height, color)` — draws a simple rectangle with a hex color (eg. `"#ff00aa")`  
+Available drawing methods: 
 
+`widget.rectangle(x, y, width, height, fillColor, strokeColor, strokeWidth)` — draws a simple rectangle 
+`widget.roundedRectangle(x, y, width, height, cornerRadius, fillColor, strokeColor, strokeWidth)`— draws a rounded rectangle  
+`widget.circle(x, y, radius, fillColor, strokeColor, strokeWidth)`— draws a rounded rectangle  
+
+Color values are **strings** — either hex values, preceded by `#` (eg. `"#ff0000`) or standard Beat colors like `"red"`, `"blue"` etc.
+You can leave most of the values out when not needed, or replace them by `null`. 
+
+```javascript
+widget.onDraw(function (frame) {
+    // Draw a rectangle with a white border
+    widget.rectangle(0, 0, 10, 10, null, "#ffffff", 1.0)
+
+    // Draw a blue rectangle 
+    widget.rectangle(2, 0, 10, 10, null, "#00ff00", 1.0)
+});
+```
 
 ## UI Elements
 
