@@ -12,7 +12,8 @@ Widgets can display either native UI elements, such as buttons and labels, or HT
 `widget.addButton(title, method, frame)` — add a new button, returns button object  
 
 You can also register a custom drawing method:  
-`widget.draw(function (frame) {
+```javascript
+widget.draw(function (frame) {
     widget.rectangle(x, y, width, height, color)
 });
-
+```
