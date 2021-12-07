@@ -98,4 +98,16 @@ widget.addElement(checkbox)
 
 Display simple chart with bars:
 ```javascript
+let widget = Beat.widget(60)
+
+widget.onDraw(function (rect) {
+    // When you have wide elements, always try to make them relative to side bar width. 
+    // Use the width of your widget to create relative values.
+    let width = widget.frame.width * .8 - 20
+
+    // Draw rectangles
+    widget.rectangle(10,10, width, 8, "#ff00aa")
+    widget.rectangle(10,25, width * .7, 8, "#00ffaa")    
+    widget.rectangle(10,40, width * .5, 8, "#ddaa00")
+})
 ```
