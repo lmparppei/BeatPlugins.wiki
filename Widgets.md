@@ -35,7 +35,7 @@ widget.onDraw(function (frame) {
     widget.rectangle(0, 0, 10, 10, null, "#ffffff", 1.0)
 
     // Draw a blue rectangle 
-    widget.rectangle(2, 0, 10, 10, null, "#00ff00", 1.0)
+    widget.rectangle(2, 0, 10, 10, "#00ff00")
 });
 ```
 
