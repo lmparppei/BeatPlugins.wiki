@@ -111,3 +111,4 @@ widget.onDraw(function (rect) {
     widget.rectangle(10,40, width * .5, 8, "#ddaa00")
 })
 ```
+
