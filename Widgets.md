@@ -59,9 +59,9 @@ When creating a new UI element, you need to provide the action. It's a normal ca
 
 ### Dropdown
 
-`Beat.dropdown(["Item Name", "Item Name 2", ...], action, frame)` — add a dropdown menu, returns dropdown object  
+`let dropdown = Beat.dropdown(["Item Name", "Item Name 2", ...], action, frame)`
 
-Dropdown method is run whenever an item is selected. The action receives currently selected item name.
+Action method is called whenever an item is selected. The action receives currently selected item name.
 
 `dropdown.selectItemWithTitle(title)` — select an item by title  
 `dropdown.selectItemAtIndex(index)` — select an item by its index  
