@@ -81,6 +81,7 @@ if (line.type == Beat.type.action) { }
 | Type | Type as String | Explanation |
 |------|----------------|-------------|
 | `Beat.type.empty` | Empty | empty line |
+| `Beat.type.heading` | Heading | scene heading |
 | `Beat.type.action` | Action | action |
 | `Beat.type.character` | Character | character cue |
 | `Beat.type.parenthetical` | Parenthetical | parenthetical line |
