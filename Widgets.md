@@ -32,16 +32,13 @@ widget.onDraw(function (frame) {
 
 
 ```javascript
+// Draw a simple rectangle:
 widget.rectangle(x, y, width, height, fillColor, strokeColor, strokeWidth)
-```
 
-Draw a rounded rectangle:  
-```javascript
+// Draw a rounded rectangle:  
 widget.roundedRectangle(x, y, width, height, cornerRadius, fillColor, strokeColor, strokeWidth)
-```
 
-Draw a circle (`x` and `y` define the center):  
-```javascript
+// Draw a circle (x and y define the center):  
 widget.circle(x, y, radius, fillColor, strokeColor, strokeWidth)
 ```
 
