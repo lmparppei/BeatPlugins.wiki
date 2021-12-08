@@ -13,11 +13,8 @@ Widgets can display either native UI elements, such as buttons and labels, or HT
 
 Widget properties: 
 
-`widget.frame`
-: returns a frame object (`{ x: f, y: f, width: f, height: f }`)  
-
-`widget.setHeight(height)`
-: set a new height for the widget  
+`widget.frame` — returns a frame object (`{ x: f, y: f, width: f, height: f }`)  
+`widget.setHeight(height)` — set a new height for the widget  
 
 ## Drawing graphics
 
