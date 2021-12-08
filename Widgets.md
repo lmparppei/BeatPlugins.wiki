@@ -30,7 +30,7 @@ widget.onDraw(function (frame) {
 
 **Available drawing methods:**
 
-Draw a simple rectangle:  
+
 ```javascript
 widget.rectangle(x, y, width, height, fillColor, strokeColor, strokeWidth)
 ```
