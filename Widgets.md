@@ -11,7 +11,7 @@ const widget = Beat.widget(height)
 
 Widgets can display either native UI elements, such as buttons and labels, or HTML content (soon). Interacting with HTML content works like [[HTML Windows|Displaying HTML Content]], but native elements can be called right out of the plugin script.
 
-Widget properties: 
+**Widget properties:**
 
 `widget.frame` — returns a frame object (`{ x: f, y: f, width: f, height: f }`)  
 `widget.setHeight(height)` — set a new height for the widget  
@@ -28,11 +28,16 @@ widget.onDraw(function (frame) {
 });
 ```
 
-Available drawing methods: 
+**Available drawing methods:**
 
-`widget.rectangle(x, y, width, height, fillColor, strokeColor, strokeWidth)` — draws a simple rectangle 
-`widget.roundedRectangle(x, y, width, height, cornerRadius, fillColor, strokeColor, strokeWidth)`— draws a rounded rectangle  
-`widget.circle(x, y, radius, fillColor, strokeColor, strokeWidth)`— draws a rounded rectangle  
+`widget.rectangle(x, y, width, height, fillColor, strokeColor, strokeWidth)`  
+draw a simple rectangle 
+
+`widget.roundedRectangle(x, y, width, height, cornerRadius, fillColor, strokeColor, strokeWidth)`  
+draw a rounded rectangle  
+
+`widget.circle(x, y, radius, fillColor, strokeColor, strokeWidth)`  
+draw a rounded rectangle (**NOTE**: `x` and `y` define the center)
 
 Color values are **strings** — either hex values, preceded by `#` (eg. `"#ff0000`) or standard Beat colors like `"red"`, `"blue"` etc.
 You can leave most of the values out when not needed, or replace them by `null`. 
