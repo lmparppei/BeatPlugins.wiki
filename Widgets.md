@@ -15,6 +15,7 @@ Widget properties:
 
 `widget.frame`
 : returns a frame object (`{ x: f, y: f, width: f, height: f }`)  
+
 `widget.setHeight(height)`
 : set a new height for the widget  
 
