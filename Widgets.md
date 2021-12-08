@@ -9,11 +9,17 @@ Creating a widget view for the plugin:
 const widget = Beat.widget(height)
 ```
 
-Widgets can display either native UI elements, such as buttons and labels, or HTML content. Interacting with HTML content works like [[HTML Windows|Displaying HTML Content]], but native elements can be called right out of the plugin script.
+Widgets can display either native UI elements, such as buttons and labels, or HTML content (soon). Interacting with HTML content works like [[HTML Windows|Displaying HTML Content]], but native elements can be called right out of the plugin script.
 
-### Drawing graphics
+Widget properties: 
+`widget.frame` — returns a frame object (`{ x: f, y: f, width: f, height: f }`)  
+`widget.setHeight(height)` — set a new height for the widget  
 
-You can also register a custom drawing method. This method is called whenever the widget is redrawn.
+## Drawing graphics
+
+You can also register a custom drawing method. This method is called whenever the widget is redrawn. 
+
+**NOTE**: Be careful not to fetch any data in the drawing method or you might harm app performance. Do any other processing elsewhere and then just use the results to draw graphics. When you first call `onDraw()` the widget will be automatically redrawn, so you can also redraw the whole widget area when needed.
 
 ```javascript
 widget.onDraw(function (frame) {
