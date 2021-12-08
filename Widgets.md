@@ -79,6 +79,21 @@ Every UI object has a set of common methods.
 
 When creating a new UI element, you need to provide an action function. It's a normal callback which is invoked when the element is either clicked, selected or its value is changed by the user.
 
+Frame argument is **always** a frame object, for example:
+```javascript
+let frame = { x: 0, y: 0, width: 100, height: 100 }
+```
+
+### Labels
+
+```javascript
+let label = Beat.label(title, frame, color, fontSize, fontName)
+```
+
+`label.fontSize` — get/set font size in points  
+`label.fontName` — get/set font name  
+
+
 ### Buttons
 
 ```javascript
