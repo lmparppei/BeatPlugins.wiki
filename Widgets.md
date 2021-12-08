@@ -30,14 +30,20 @@ widget.onDraw(function (frame) {
 
 **Available drawing methods:**
 
-`widget.rectangle(x, y, width, height, fillColor, strokeColor, strokeWidth)`  
-draw a simple rectangle 
+Draw a simple rectangle:  
+```javascript
+widget.rectangle(x, y, width, height, fillColor, strokeColor, strokeWidth)
+```
 
-`widget.roundedRectangle(x, y, width, height, cornerRadius, fillColor, strokeColor, strokeWidth)`  
-draw a rounded rectangle  
+Draw a rounded rectangle:  
+```javascript
+widget.roundedRectangle(x, y, width, height, cornerRadius, fillColor, strokeColor, strokeWidth)
+```
 
-`widget.circle(x, y, radius, fillColor, strokeColor, strokeWidth)`  
-draw a rounded rectangle (**NOTE**: `x` and `y` define the center)
+Draw a circle (`x` and `y` define the center):  
+```javascript
+widget.circle(x, y, radius, fillColor, strokeColor, strokeWidth)
+```
 
 Color values are **strings** — either hex values, preceded by `#` (eg. `"#ff0000`) or standard Beat colors like `"red"`, `"blue"` etc.
 You can leave most of the values out when not needed, or replace them by `null`. 
