@@ -12,8 +12,11 @@ const widget = Beat.widget(height)
 Widgets can display either native UI elements, such as buttons and labels, or HTML content (soon). Interacting with HTML content works like [[HTML Windows|Displaying HTML Content]], but native elements can be called right out of the plugin script.
 
 Widget properties: 
-`widget.frame` — returns a frame object (`{ x: f, y: f, width: f, height: f }`)  
-`widget.setHeight(height)` — set a new height for the widget  
+
+`widget.frame`
+: returns a frame object (`{ x: f, y: f, width: f, height: f }`)  
+`widget.setHeight(height)`
+: set a new height for the widget  
 
 ## Drawing graphics
 
