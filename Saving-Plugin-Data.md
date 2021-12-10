@@ -1,4 +1,4 @@
-### App-wide settings
+## App-wide settings
 
 App-wide settings always stay the same, and are not tied to the current document. Setting name is a string, and it will automatically be prefixed by the name of your plugin, so it won't be confused with anything else.
 
@@ -7,7 +7,7 @@ App-wide settings always stay the same, and are not tied to the current document
 
 `value` can be almost anything, but when saving objects, be sure it only contains **values** (ie. strings, numbers, booleans) and nothing else.
 
-### Document-specific settings
+## Document-specific settings
 
 Document-specific settings are used to save plugin defaults inside the document. 
 
@@ -31,4 +31,21 @@ Some (not all) raw document settings, most of which are quite self-explanatory:
 |`Window Height`|Window height when last saved|
 |`Locked`|`true` if the document is locked|
 
+
+## Examples
+
+Save HTML window position when it's closed and restore it when launched again:
+
+```javascript
+// Create HTML window
+const htmlWindow = Beat.htmlWindow("<h1>Hello world</h1>", 300, 80, function () {
+    // Get frame and save it into user defaults
+    const frame = htmlWindow.getFrame()
+    Beat.setUserDefault("windowPosition", frame)
+});
+
+// The window is now open. Get the previously saved frame and set it.
+const frame = Beat.getUserDefault("frame")
+if (frame) htmlWindow.setFrame(frame.x, frame.y, frame.width, frame.height);
+```
 
