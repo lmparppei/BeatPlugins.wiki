@@ -34,7 +34,7 @@ Some (not all) raw document settings, most of which are quite self-explanatory:
 
 ## Examples
 
-Save HTML window position when it's closed and restore it when launched again:
+Save HTML window position when the window closed, and restore when launched again:
 
 ```javascript
 // Create HTML window
