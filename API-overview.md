@@ -113,7 +113,9 @@ Beat.modal({
 })
 ```
 
-## Save Plugin Defaults
+## Saving Plugin Data
+
+*See [[Saving Plugin Data]]*
 
 ### App-wide settings
 
