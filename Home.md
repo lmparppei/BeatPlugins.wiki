@@ -12,17 +12,22 @@ If you are planning on creating your own plugins and are confused by this docume
 
 ## Table Of Contents
 
-* [[Getting started]]
-* [[Document model]]
-* [[API overview]]
-* [[Accessing the editor]]
-* [[Modal windows and prompts]]
-* [[Displaying HTML content]]
-* [[Resident plugins and listeners]]
-* [[File access]]
-* [[Paginator]]
-* [[Printing]]
+* [[API overview]] (list of all available calls)
+* Basics
+  * [[Getting started]]
+  * [[Accessing the editor]]
+  * [[Document model]]
+* User interface
+  * [[Modal windows and prompts]]
+  * [[Displaying HTML content]]
+  * [[Widgets]] (unreleased)
 * Advanced
+  * [[Resident plugins and listeners]]
+  * [[Paginator]]
+  * [[Printing]]
+  * [[Saving Plugin Data]]
+  * [[File access]]
+* Very advanced
   * [[Parsing Fountain files]]
   * [[Background threading]]
 * [[Plugin Guidelines]]
