@@ -225,8 +225,8 @@ Beat.onSceneIndexChangeDisabled = true/false
 
 *See [[Background threading]]*
 
-`Beat.dispatch(function)` — run code in a background thread (note: never access anything related to UI or screenplay content)  
-`Beat.dispatch_sync(function)` — run code in the main thread (to return results to the UI)  
+`Beat.async(function)` — run **asynchronous** code in a background thread (note: never access anything related to UI or screenplay content)  
+`Beat.sync(function)` — run **synchronous** code in the main thread (to return results to the UI)  
 
 ## Accessing the parser
 
