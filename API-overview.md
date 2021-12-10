@@ -34,9 +34,11 @@ The easiest way to debug your plugin code is to do it using the plugin console.
 `line.note` — true/false, check if the line is completely a note (wrapped in `[[]]`)  
 `line.clone()` — make a copy of the line, detached from the parser  
 
-## Navigating Through The Document
+## Access the editor
 
 *See [[Accessing the editor]]*
+
+### Navigating Through The Document
 
 `Beat.selectedRange()` – returns a range object with `.location` and `.length` properties  
 `Beat.setSelectedRange(location, length)` – set user selection (make sure you don't go out of range)  
@@ -44,12 +46,12 @@ The easiest way to debug your plugin code is to do it using the plugin console.
 `Beat.scrollToScene(scene)` – scroll to a scene object  
 `Beat.scrollToLine(line)` – scroll to a line object  
 
-## Formatting 
+### Formatting 
 
 `Beat.reformat(line)` — reformat a single line in the screenplay  
 `Beat.reformatRange(location, length)` — reformat a range  
 
-## Highlighting Text
+### Highlighting Text
 
 `Beat.textBackgroundHighlight("#000000", location, length)` – set text background color  
 `Beat.textHighlight("#000000", location, length)` – set foreground color  
