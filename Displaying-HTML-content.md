@@ -99,7 +99,7 @@ The biggest difference to `htmlPanel` is, that you can transfer data in real tim
 `htmlWindow.setFrame(x, y, width, height)` — set window position and size  
 `htmlWindow.getFrame()` — returns position and size for the window  
 `htmlWindow.screenSize()` — returns size for the screen window has appeared on 
-`htmlWindow.runJS(javascriptString)` — sends JavaScript to be evaluated in the window 
+`htmlWindow.runJS(javascriptString)` — sends JavaScript to be evaluated in the window  
 `htmlWindow.gangWithDocumentWindow()` — attach the window to its document window (makes the window move along with the document window)  
 `htmlWindow.detachFromDocumentWindow()` — detach from document window  
 
