@@ -245,3 +245,9 @@ Beat.onSceneIndexChangeDisabled = true/false
 
 `Beat.compatibleWith(versionString)` — see if the user is running a compatible version of Beat  
 
+## Accessing document variables
+
+If you **REALLY, REALLY** know what you are doing, you can access document class property values. These calls should be used only for development purposes and preferrably not in a distributed plugin. Contact the developer for exposing the required property for actual plugin API, if you happen to find something that you need.
+
+`setPropertyValue(key, value)` 
+`getPropertyValue(key)` 
