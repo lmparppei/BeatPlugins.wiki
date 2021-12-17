@@ -1,4 +1,4 @@
-Plugins can register a widget are into the sidebar. Widgets are visible on the fourth tab, when any active widgets are running. Single plugin can only run **one** widget at a time.
+Plugins can register a widget are into the sidebar. Widgets are visible on the fourth tab, when any active widgets are running. One plugin can run **one** widget at a time. When the plugin is terminated, its widget will be removed too.
 
 ## Widget object
 
