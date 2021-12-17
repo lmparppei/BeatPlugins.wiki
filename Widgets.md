@@ -69,15 +69,13 @@ let button = Beat.button("Button",
 widget.addElement(button)
 ```
 
-### Common methodsand properties
+### Common methods and properties
 
 Every UI object has a set of common methods and properties.
 
-|Method/property|Description|
-|---------------|-----------|
-|`element.frame`|frame of the object (`{ x: ..., y: ..., width: ..., height: ... }`)|
-|`element.setFrame(x, y, width, height)`|set position and size|
-|`element.remove()`|remove the object from view|
+`element.frame` — frame of the object (`{ x: ..., y: ..., width: ..., height: ... }`)  
+`element.setFrame(x, y, width, height)` — set position and size  
+`element.remove()` — remove the object from view  
 
 
 When creating a new UI element, you need to provide an action function. It's a normal callback which is invoked when the element is either clicked, selected or its value is changed by the user.
