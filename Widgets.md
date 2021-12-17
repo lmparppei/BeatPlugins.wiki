@@ -1,5 +1,3 @@
-**NOTE:** Widgets are not yet available on the released version. This page is work in progress.
-
 Plugins can register a widget are into the sidebar. Widgets are visible on the fourth tab, when any active widgets are running. Single plugin can only run **one** widget at a time.
 
 ## Widget object
@@ -11,7 +9,9 @@ const widget = Beat.widget(height)
 
 Widgets can display either native UI elements, such as buttons and labels, or HTML content (soon). Interacting with HTML content works like [[HTML Windows|Displaying HTML Content]], but native elements can be called right out of the plugin script.
 
-**Widget properties:**
+**Widget properties and methods:**
+
+`widget.show()` - shows the widget sidebar  
 
 `widget.frame` — returns a frame object (`{ x: f, y: f, width: f, height: f }`)  
 `widget.setHeight(height)` — set a new height for the widget  
