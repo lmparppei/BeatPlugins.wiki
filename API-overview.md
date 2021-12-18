@@ -251,3 +251,13 @@ If you **REALLY, REALLY** know what you are doing, you can access document class
 
 `setPropertyValue(key, value)` 
 `getPropertyValue(key)` 
+
+## Accessing Objective C methods directly
+
+If you **REALLY, REALLY, REALLY** know what you are doing, you can call Objective C methods in the document directly. This allows access to methods that are not exposed to the API, and might come in handy when debugging your plugin, or just generally poking around and experimenting.
+
+```javascript
+Beat.objc_call(selector, [arg1, arg2, ...])
+```
+
+`selector` is an Objective C selector, such as `getText` or `replaceCharactersInRange:withString:`. You need to have an understanding of how Objective C selectors and calls work, and bear in mind that it is *extremely* easy to crash the app with malformed selectors and arguments.
