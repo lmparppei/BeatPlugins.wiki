@@ -20,7 +20,7 @@ If you are planning on creating your own plugins and are confused by this docume
 * User interface
   * [[Modal windows and prompts]]
   * [[Displaying HTML content]]
-  * [[Widgets]] (unreleased)
+  * [[Widgets]] (experimental)
 * Advanced
   * [[Resident plugins and listeners]]
   * [[Paginator]]
