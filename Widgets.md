@@ -1,5 +1,7 @@
 Plugins can register a widget are into the sidebar. Widgets are visible on the fourth tab, when any active widgets are running. One plugin can run **one** widget at a time. When the plugin is terminated, its widget will be removed too.
 
+**PLEASE NOTE**: Widgets are still at a very experimental level. You can toy around with them, but mileage may vary.
+
 ## Widget object
 
 Creating a widget view for the plugin:
