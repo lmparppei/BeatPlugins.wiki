@@ -92,8 +92,7 @@ The biggest difference to `htmlPanel` is, that you can transfer data in real tim
 
 ### Interacting with windows
 
-`htmlWindow.title` — window title
-`htmlWindow.setTitle(string)` — set window title  
+`htmlWindow.title` — window title, can be changed at any time  
 `htmlWindow.setHTML(htmlString)` — set window content  
 `htmlWindow.close()` — close the window and run callback  
 `htmlWindow.setFrame(x, y, width, height)` — set window position and size  
