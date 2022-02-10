@@ -221,6 +221,23 @@ Beat.onSceneIndexChangeDisabled = true/false
 
 `Beat.printHTML(htmlString, settings)` — prints out a pure HTML document  
 
+## Timer
+
+When using a resident plugin, you can set a timer for a single interval. 
+
+```javascript```
+let timer = Beat.timer(seconds, callback, repeat)
+```
+
+When `repeat` is set to `true` the timer will stay in memory. It defaults to `false`, so you can create one-off timeouts, too:
+
+```javascript
+Beat.timer(1.0, function () {
+    Beat.log("One second elapsed.")
+})
+```
+
+
 ## Background threading
 
 *See [[Background threading]]*
