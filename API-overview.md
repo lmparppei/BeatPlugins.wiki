@@ -130,7 +130,7 @@ Beat.modal({
 `Beat.getDocumentSetting("setting name")` – get a document-specific setting for current plugin  
 `Beat.setDocumentSetting("setting name", value)` – set a document-specific setting for current plugin  
 
-You are only able to set plugin-specific document settings with these methods. If you *really* know what you are doing, you can access the actual document settings. Other plugins are able to access these settings, too, but be sure not to overwrite any required settings. Open a Fountain file created by Beat and see the JSON block at the end of the file, to get a clue about the values. 
+You are only able to set plugin-specific document settings with these methods. If you *really* know what you are doing, you can access the actual document settings, such as character genders. Be sure not to overwrite any required values. To get a clue about the values, open a Fountain file created by Beat in a plain-text editor and see the JSON block at the end of the file. 
 
 `Beat.setRawDocumentSetting("setting name", value)` — set a document-specific setting  
 `Beat.getRawDocumentSetting()` — get a document-specific setting  
