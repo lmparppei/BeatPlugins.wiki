@@ -143,7 +143,7 @@ If you want to store or move data around (to a HTML window, for example), Beat h
 `Beat.scenesAsJSON()` — scenes as JSON  
 
 A serialized scene object contains most of the same properties already accessible to the API:
-```json
+```javascript
 {
 	"string": string, // Scene heading line / outline element as string
 	"typeAsString": string, // Type as string
