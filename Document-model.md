@@ -135,4 +135,28 @@ for (const scene of scenes) {
 
 **NOTE**: Avoid calling `Beat.scenes()` and `Beat.outline()` too often. Both build the whole outline from scratch and can slow down your performance. If possible, save the structure into a variable in the beginning: `const scenes = Beat.scenes()`
   
+## JSON Serialization
+
+If you want to store or move data around (to a HTML window, for example), Beat has easy serialization methods for scene data.
+
+`Beat.outlineAsJSON()` — complete outline as JSON  
+`Beat.scenesAsJSON()` — scenes as JSON  
+
+A serialized scene object contains most of the same properties already accessible to the API:
+```json
+{
+	"string": string, // Scene heading line / outline element as string
+	"typeAsString": string, // Type as string
+	"stringForDisplay": string, // String without formatting data
+	"storylines": array, // Storylines in the scene
+	"sceneNumber": string, // Scene number (either automatically assigned or forced)
+	"color": string, // Color name (ie. "red")
+	"sectionDepth": int, // How deep in section hierarchy the scene is
+	"markerColors": array, // Colors of all markers inside this scene
+	"range": { location: int, length: int }, // Location and length of the scene
+	"omitted": bool, // if the scene is inside an omit block, true/false 
+	"storybeats": [{ storyline: string, beat: string }], // Array of storyline names and beats
+	"line": line // Serialized heading line 
+}
+```
 
