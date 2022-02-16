@@ -33,6 +33,7 @@ The easiest way to debug your plugin code is to do it using the plugin console.
 `line.omitted`— true/false, check if the line is inside an omitted block (`/* */`)  
 `line.note` — true/false, check if the line is completely a note (wrapped in `[[]]`)  
 `line.clone()` — make a copy of the line, detached from the parser  
+`line.forSerialization()` - JSON data for the line  
 
 ## Access the editor
 
@@ -241,6 +242,13 @@ Beat.timer(1.0, function () {
     Beat.log("One second elapsed.")
 })
 ```
+
+## JSON data 
+
+`Beat.outlineAsJSON()` — complete outline as JSON  
+`Beat.scenesAsJSON()` — scenes as JSON  
+`line.forSerialization()` — serialize a single line object  
+
 
 
 ## Background threading
