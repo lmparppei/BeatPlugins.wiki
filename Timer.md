@@ -1,4 +1,4 @@
-When using a [[resident plugin|Resident plugins]] (a plugin that remains running in background), you can set timers to fire after a given timeout.
+When using a [[resident plugin|Resident plugins and listeners]] (a plugin that remains running in background), you can set timers to fire after a given timeout.
 
 A plugin that doesn't have a listener or some other way of staying in memory **will not** be able to run timers.
 
