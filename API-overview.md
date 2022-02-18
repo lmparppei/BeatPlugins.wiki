@@ -224,7 +224,7 @@ Beat.onSceneIndexChangeDisabled = true/false
 
 ## Timer
 
-When using a resident plugin, you can set a timer for a single interval. 
+*See [[Timer]]*
 
 ```javascript
 let timer = Beat.timer(seconds, callback, repeat)
