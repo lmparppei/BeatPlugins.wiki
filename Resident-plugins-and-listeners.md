@@ -1,8 +1,10 @@
 ## Running plugins in the background
 
-Usually plugins are just run once, and not left in the memory. If you want the plugin to remain active and track changes to the document, you need to set up an update function. Resident plugins remain in memory even after using `return`, and can be terminated with `Beat.end()` or by unchecking the plugin from *Tools* menu.
+Usually plugins are just run once, and not left in the memory. If you want the plugin to remain active and track changes to the document, you either need to set up a listener function, or have a floating HTML window attached to your plugin.
 
-Update methods have to be **very** efficient to not slow down the core app.
+Resident plugins remain in memory even after using `return`, and can be terminated with `Beat.end()` or by unchecking the plugin from *Tools* menu.
+
+Note that listener methods have to be **very** efficient to avoid slowing down the editor.
 
 ## Adding Listeners
 
@@ -20,7 +22,9 @@ Beat.onTextChange(
 
 ### Listen to Selection Change
 
-You can listen to selection changes with `setSelectionUpdate()`. Note that this method is also run when the text changes. Make your update method as snappy as possible.
+You can listen to selection changes with `setSelectionUpdate()`. 
+
+**Note:** this method is also run when the text changes. Make your listener method as snappy as possible.
 
 ```javascript
 Beat.onSelectionChange(
@@ -46,16 +50,16 @@ Beat.onOutlineChange(
 
 ### Listen to Current Scene
 
-Instead of listening to changes in selection and figuring out current scene, you can ask for current scene index. Like `.onSelectionChange()`, `.onSceneIndexUpdate(...)` runs whenever the user selects anything, but only returns the **index** for current scene/outline item. It can be the same as before.
+Instead of listening to changes in selection and figuring out current scene, you can ask for current scene index. Like `.onSelectionChange()`, `.onSceneIndexUpdate(...)` runs whenever the user selects anything, but only returns the **index** for current outline item. It can be the same as it before.
 
 This should only be used for updating something in your UI. For example, if you have created a visual representation of the screenplay using `Beat.outline()` and keep it updated using `Beat.onOutlineChange()`, you current scene index can be used to highlight the scene being edited.
 
 **NOTE**: Index is valid **ONLY** for the full outline (`Beat.outline()`) 
 
 ```javascript
-const scenes = Beat.outline()
 Beat.onSceneIndexUpdate(
     function (sceneIndex) {
+        const scenes = Beat.outline()
         let currentScene = scenes[sceneIndex]
     }
 )
