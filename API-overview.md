@@ -188,7 +188,7 @@ Beat.onSceneIndexChangeDisabled = true/false
 `Beat.nextTab()` — move to next document tab  
 `Beat.previousTab()` — move to previous document tab   
 `Beat.screen()` — retrieve current screen size (`[width, height]`)  
-`Beat.windowFrame()` — retrieve frame for current document window (´[x, y, width, height]`)  
+`Beat.windowFrame()` — retrieve frame for current document window (`[x, y, width, height]`)  
 
 ## Displaying HTML content
 
