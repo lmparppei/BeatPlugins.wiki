@@ -25,6 +25,7 @@ let filename = Beat.openFile(["fountain"], function (filename) {
     let contents = Beat.fileToString(filename)
     Beat.addString(contents, 0)
 })
+```
 
 ### Saving files
 
