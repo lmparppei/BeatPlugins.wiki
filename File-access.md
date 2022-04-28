@@ -19,11 +19,19 @@ Because Beat is sandboxed, the user has to confirm file access. Please don't try
 Add file contents at the beginning of the current document.
 
 ```javascript
-    
 let filename = Beat.openFile(["fountain"], function (filename) {
     if (!filename || filename.length <= 0) return
 
     let contents = Beat.fileToString(filename)
     Beat.addString(contents, 0)
-}
+})
 
+### Saving files
+
+```javascript
+const string = "Hello World."
+
+Beat.saveFile("txt", function (filename) {
+    Beat.writeToFile(filename, string)
+})
+```
