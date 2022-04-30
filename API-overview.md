@@ -18,6 +18,17 @@ The easiest way to debug your plugin code is to do it using the plugin console.
 `Beat.currentLine` — line which has the caret  
 `Beat.setColorForScene(scene, color)` — set color for a scene object (use `"none"` to remove any existing color)  
 
+## Retrieve document data
+
+*See [[Document data]]*
+
+`Beat.createDocumentFile()` — returns the plain-text Fountain file for current document, along with document settings JSON block  
+`Beat.createDocumentFileWithAdditionalSettings(settings)` — returns the plain-text Fountain file for current document, and appends custom JSON settings to the block  
+
+`Beat.screenplayHTML(settings)` — returns HTML rendered for printing  
+`Beat.previewHTML()` — returns the HTML currently displayed in preview tab  
+
+
 ### Line objects
 
 `line.string` — string content  
