@@ -30,6 +30,7 @@ A line object contains multiple values, including but not limited to:
 `line.range` — full location and length INCLUDING line break  
 `line.type` — returns an integer value, matches `Beat.type` values  
 `line.typeAsString()` — returns type as string, "Heading" / "Action" / "Dialogue" / "Parenthetical" etc.  
+`line.isOutlineElement()` — true/false for scene headings, sections and synopsis lines  
 `line.isTitlePage()` — true/false  
 `line.isInvisible()` — true/false  
 `line.cleanedString()` — string with non-printing stuff removed  
