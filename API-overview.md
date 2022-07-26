@@ -27,6 +27,7 @@ The easiest way to debug your plugin code is to do it using the plugin console.
 `line.type` — returns an integer value, matches `Beat.type` values (see [[Document model]] for valid types)    
 `line.typeAsString()` — returns type as string (see [[Document model]] for valid type strings)   
 `line.isTitlePage()` — true/false  
+`line.isOutlineElement()` — true/false  
 `line.isInvisible()` — true/false  
 `line.cleanedString()` — non-printing stuff removed  
 `line.stripFormatting()` – non-printing suff and any Fountain formatting removed  
