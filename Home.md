@@ -23,6 +23,7 @@ If you are planning on creating your own plugins and are confused by this docume
   * [[Widgets]] (experimental)
 * Advanced
   * [[Resident plugins and listeners]]
+  * [[Providing autocompletion suggestions]]
   * [[Paginator]]
   * [[Printing]]
   * [[Saving Plugin Data]]
