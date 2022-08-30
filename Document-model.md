@@ -144,7 +144,7 @@ If you want to store or move data around (to a HTML window, for example), Beat h
 `Beat.outlineAsJSON()` — complete outline as JSON  
 `Beat.scenesAsJSON()` — scenes as JSON  
 
-A serialized scene object contains most of the same properties already accessible to the API:
+A serialized scene object contains most of the same properties available the API:
 ```javascript
 {
 	"string": string, // Scene heading line / outline element as string
