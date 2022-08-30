@@ -1,4 +1,4 @@
-*Note: If you want to create a more elaborate UI, see [[Displaying Content]].
+*Note: If you want to create a more elaborate UI, see [[Displaying HTML Content]].*
 
 ## Simple Input
 
