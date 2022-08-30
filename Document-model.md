@@ -54,12 +54,12 @@ for (const line of Beat.lines()) {
 Finding out line type 
 ```javascript
 for (const line of Beat.lines()) {  
-    // New method for finding out line type (**NOTE:** Only available in Beat 1.92.2)  
+    // Check the line type using constants
     if (line.type == Beat.type.heading) {
         // This line is a scene heading
     }
 
-    // Classic, string-based method
+    // Type is available as a string, too
     if (line.typeAsString() == "Character") {
         // This line is a character cue
     }
@@ -67,8 +67,6 @@ for (const line of Beat.lines()) {
 ``` 
 
 ### Line types
-
-**Note:** `Beat.type` is only available from Beat 1.92.2 onwards.  
 
 You can either get the line type using `line.typeAsString()`, which returns a human-readable version of the type, such as `"Heading"`, `"Character"`, `"Action"` etc., or using `line.type` which is an integer value.
 
