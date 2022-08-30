@@ -1,4 +1,4 @@
-You can calculate page lengths for lines using the paginator. It can return either a number of pages used, or page length in eights. By default, paginator uses page size (A4/US Letter) from the print dialog.
+You can calculate page lengths for lines using the paginator. It can return either a number of pages used, or page length in eights. By default, paginator uses page size (A4/US Letter) set in document settings.
 
 `const paginator = Beat.paginator()` — create a new paginator instance  
 `paginator.paginateLines(lines)` — paginate given lines  
