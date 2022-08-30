@@ -14,9 +14,9 @@ If you want to calculate length of the screenplay in both full pages and fractio
 
 ![image](https://user-images.githubusercontent.com/20226704/170699646-0fbb8471-dfaf-4bc5-8c0e-75c1cc516cf4.png)
 
-For example, if the paginated content only takes up half a page, `.numberOfPages` will be `1`, and `.lastPageHeight = 0.5`. If the content takes up **exactly** on page, `.lastPageHeight` will be `0.0`.
+For example, if the paginated content only takes up half a page, `.numberOfPages` will be `1`, and `.lastPageHeight = 0.5`. If the content takes up **exactly** one page, `.lastPageHeight` will be `0.0`.
 
-To be sure that the page is full, you can check `paginator.pages[index].length`, and if it's not empty, you can be 99.9% sure that the page was completely filled up.
+To be sure that the page is full, you can check the item count using `paginator.pages[index].length`. If the page item array is not empty, you can be 99.9% sure that the page was completely filled up. Otherwise it's probably an empty page.
 
 ## Example
 
