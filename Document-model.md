@@ -68,9 +68,9 @@ for (const line of Beat.lines()) {
 
 ### Line types
 
-You can either get the line type using `line.typeAsString()`, which returns a human-readable version of the type, such as `"Heading"`, `"Character"`, `"Action"` etc., or using `line.type` which is an integer value.
+Line type can be retrieved using either `line.type` (integer value) or `line.typeAsString()`, which returns a human-readable version of the type, such as `"Heading"`, `"Character"`, `"Action"` etc. 
 
-Integer values can be matched against `Beat.type`:
+Integer values can be matched against constants in `Beat.type`:
 
 ```javascript
 if (line.type == Beat.type.action) { }
