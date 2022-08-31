@@ -19,8 +19,6 @@ Beat.onPreviewFinished({
 })
 ```
 
-**Note**: This makes the plugin stay running in the background.
-
 ## Access the preview pagination
 
 *Further reading: [[Paginator]]* 
