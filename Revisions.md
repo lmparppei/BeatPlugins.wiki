@@ -5,7 +5,7 @@ const revisedRanges = Beat.revisedRanges()
 
 `Beat.revisedRanges()` returns a dictionary object with generation as key and revised ranges as an array:
 
-```json
+```javascript
 {
     // ranges are saved as [position, length]
     "blue": [ [0, 15], [20, 3] ],
