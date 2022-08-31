@@ -38,7 +38,7 @@ The easiest way to debug your plugin code is to do it using the plugin console.
 `line.clone()` — make a copy of the line, detached from the parser  
 `line.forSerialization()` - JSON data for the line  
 
-## JSON serialization
+### JSON serialization
 
 `Beat.outlineAsJSON()` — complete outline as JSON  
 `Beat.scenesAsJSON()` — scenes as JSON  
