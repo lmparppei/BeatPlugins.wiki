@@ -1,3 +1,5 @@
+
+***
 ## Debugging console
 
 The easiest way to debug your plugin code is to do it using the plugin console.
@@ -263,11 +265,19 @@ Beat.timer(1.0, function () {
 
 ## JSON data 
 
+*See [[Document model]]*
+
 `Beat.outlineAsJSON()` — complete outline as JSON  
 `Beat.scenesAsJSON()` — scenes as JSON  
 `line.forSerialization()` — serialize a single line object  
 
+## Revisions
 
+*See [[Revisions]]*
+
+`Beat.revisedRanges()` — returns an object with revision generation as key and ranges as arrays, ie. `{ "revisionColor": [[loc, len], ...], ... }`  
+`Beat.bakeRevisions()` — stores all the current revised ranges into lines (`line.ranges.revisions`)  
+`Beat.bakeRevisionsInRange(loc, len)` — stores revisions in a given range into corresponding lines  
 
 ## Background threading
 
