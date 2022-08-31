@@ -7,9 +7,8 @@ const revisedRanges = Beat.revisedRanges()
 
 ```json
 {
-    "blue": [
-                [0, 15], [20, 3] // position, length
-            ],
+    // ranges are saved as [position, length]
+    "blue": [ [0, 15], [20, 3] ],
     "orange": [],
     "purple": [],
     "green": []
