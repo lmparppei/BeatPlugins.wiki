@@ -248,6 +248,15 @@ Beat.onSceneIndexChangeDisabled = true/false
 
 `Beat.printHTML(htmlString, settings)` — prints out a pure HTML document  
 
+## Preview data
+
+*See [[Preview data]]*
+
+`Beat.preview` — current preview controller  
+`Beat.preview.parser` — parser for the current preview controller  
+`Beat.paginator` – [[paginator|Paginator]] used by the preview controller  
+`Beat.htmlString` — HTML string displayed by the preview controller  
+
 ## Timer
 
 *See [[Timer]]*
@@ -305,12 +314,12 @@ Beat.timer(1.0, function () {
 
 If you **REALLY, REALLY** know what you are doing, you can access document class property values. These calls should be used only for development purposes and preferrably not in a distributed plugin. Contact the developer for exposing the required property for actual plugin API, if you happen to find something that you need.
 
-`setPropertyValue(key, value)` 
-`getPropertyValue(key)` 
+`Beat.setPropertyValue(key, value)` — set a property value by key  
+`Beat.getPropertyValue(key)` — get property value by key  
 
 ## Accessing Objective C methods directly
 
-If you **REALLY, REALLY, REALLY** know what you are doing, you can call Objective C methods in the document directly. This allows access to methods that are not exposed to the API, and might come in handy when debugging your plugin, or just generally poking around and experimenting.
+If you **REALLY, REALLY, REALLY**, ***REALLY*** know what you are doing, you can call Objective C methods in the document directly. This allows access to methods that are not exposed to the API, and might come in handy when debugging your plugin, or just generally poking around and experimenting.
 
 ```javascript
 Beat.objc_call(selector, [arg1, arg2, ...])
