@@ -22,12 +22,12 @@ If you are planning on creating your own plugins and are confused by this docume
   * [[Displaying HTML content]]
   * [[Widgets]] (experimental)
 * Advanced
+  * [[Saving User and Document Settings]]
   * [[Resident plugins and listeners]]
   * [[Providing autocompletion suggestions]]
   * [[Paginator]]
   * [[Preview data]]
   * [[Printing]]
-  * [[Saving Plugin Data]]
   * [[File access]]
 * Very advanced
   * [[Parsing Fountain files]]
