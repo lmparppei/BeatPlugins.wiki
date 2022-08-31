@@ -28,7 +28,8 @@ Beat.onPreviewFinished({
 This example returns the page number of a given line.
 
 ```javascript
-Beat.onPreviewFinished({ 
+let pageNumberOfLine = -1
+Beat.onPreviewFinished(function () { 
     const lineInEditor = Beat.lines()[11] // Some random line
 
     const pages = Beat.preview.paginator.pages
@@ -37,7 +38,8 @@ Beat.onPreviewFinished({
             if (lineInEditor.uuid == line.uuid) {
                 // This line matches to a line in editor.
                 // Return the page number (not index)
-                return pages.indexOf(page) + 1 
+                pageNumberOfLine = pages.indexOf(page) + 1 
+                return
             }
         }
     }
