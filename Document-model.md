@@ -159,6 +159,13 @@ A serialized scene object contains most of the same properties available the API
 	"omitted": bool, // if the scene is inside an omit block, true/false 
 	"storybeats": [{ storyline: string, beat: string }], // Array of storyline names and beats
 	"line": line // Serialized heading line 
+        "ranges": { "bold": [], "underline": [], "italic": [], "notes": [] } // Specific in-line ranges
 }
 ```
+
+## Revision and tagging data
+
+*Further reading: [[Revisions]]*
+
+Revisions and tags live as **attributes** in the editor text, and are not written into parsed lines until they are "baked" in. Usually the revision data is baked into the lines when exporting, but you can do the baking manually when needed.
 
