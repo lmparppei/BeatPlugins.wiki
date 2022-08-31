@@ -29,7 +29,7 @@ If you are planning on creating your own plugins and are confused by this docume
   * [[Preview data]]
   * [[Printing]]
   * [[File access]]
-  * [[Revision data]]
+  * [[Revisions]]
 * Very advanced
   * [[Parsing Fountain files]]
   * [[Background threading]]
