@@ -226,7 +226,7 @@ Beat.onSceneIndexChangeDisabled = true/false
 
 ### Interacting With Windows
 
-`htmlWindow.title` — window title
+`htmlWindow.title` — window title  
 `htmlWindow.setTitle(string)` — set window title  
 `htmlWindow.setHTML(htmlString)` — set window content  
 `htmlWindow.close()` — close the window and run callback  
