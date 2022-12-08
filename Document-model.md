@@ -40,6 +40,8 @@ A line object contains multiple values, including but not limited to:
 `line.omitted`— true/false  
 `line.note` — if the line is a note (wrapped in `[[]]`), true/false  
 `line.clone()` — make a copy of the line, detached from the parser  
+`line.uuidString()` – returns the unique identifier fo this line, which can be matched against JSON data, for example  
+`line.forSerialization()` — returns JSON data for the line  
 `line.setCustomData(key, value)` — set custom data for a key  
 `line.getCustomData(key)` — get custom data for a key  
 
