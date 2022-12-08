@@ -182,7 +182,6 @@ Beat.onOutlineChange(
 )
 ```
 
-
 #### Listen to current scene
 
 ```javascript
@@ -192,6 +191,14 @@ Beat.onSceneIndexUpdate(
         let currentScene = scenes[sceneIndex]
     }
 )
+```
+
+#### Listen to Document Saving
+
+```javascript
+Beat.onDocumentSave(function () {
+    // Do something when the document is saved
+})
 ```
 
 #### Disabling Listeners
