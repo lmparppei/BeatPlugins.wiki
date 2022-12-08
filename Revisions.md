@@ -41,7 +41,9 @@ Beat.bakeRevisionsInRange(location, length)
 
 ### Organically getting the revision data
 
-You can also listen to when the document is saved to get the revised ranges, because revisions are written into document settings when creating a document file. *Further reading: [[Saving user and document settings]]*
+*Further reading: [[Saving user and document settings]]*
+
+You can also listen to when the document is saved to get the revised ranges, because revisions are written into document settings when creating a document file.
 
 ```javascript
 let revisions
