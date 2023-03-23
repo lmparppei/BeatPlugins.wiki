@@ -94,11 +94,19 @@ The biggest difference to `htmlPanel` is, that you can transfer data in real tim
 
 `htmlWindow.title` — window title, can be changed at any time  
 `htmlWindow.setHTML(htmlString)` — set window content  
+`htmlWindow.setRawHTML(htmlString)` — set window content, overriding any Beat injections (**Warning**: You won't be able to call any Beat methods after this)  
 `htmlWindow.close()` — close the window and run callback  
+`htmlWindow.runJS(javascriptString)` — sends JavaScript to be evaluated in the window  
+
+`htmlWindow.focus()` — make this window key window  
+`htmlWindow.toggleFullScreen()` — toggle full screen mode  
+`htmlWindow.isFullScreen()` — checks if the window is in full screen mode (returns `true`/`false`)   
+
+`htmlWindow.resizable` — if the window can be resized by user, `true` by default  
 `htmlWindow.setFrame(x, y, width, height)` — set window position and size  
 `htmlWindow.getFrame()` — returns position and size for the window  
 `htmlWindow.screenSize()` — returns size for the screen window has appeared on  
-`htmlWindow.runJS(javascriptString)` — sends JavaScript to be evaluated in the window  
+`htmlWindow.screenFrame()` — returns the full frame for the screen (`{ x: x, y: y, width: w, height: h }`)  
 `htmlWindow.gangWithDocumentWindow()` — attach the window to its document window (makes the window move along with the document window)  
 `htmlWindow.detachFromDocumentWindow()` — detach from document window  
 
