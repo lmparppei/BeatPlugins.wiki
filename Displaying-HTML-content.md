@@ -39,6 +39,7 @@ HTML code:
 <script>
     Beat.data = { customData: "This will be sent to the callback." }
 </script>
+<!-- Optional -->
 <button onclick='sendBeatData()'>Send Data</button>
 ````
 
@@ -63,29 +64,33 @@ Beat.htmlPanel(
     600, 300,
     function (result) {
         /*
-        
-        In this case, callback receives:
+        Callback receives:
         result = {
             data: { hello: 'world' },
-            inputData: { name: 'textInput', value: '' }
+            inputData: [
+                { name: 'textInput', value: '' }
+            ]
         }
-        
         */
         Beat.log(JSON.stringify(result))
         Beat.end()
     },
-    true   // shows OK/Cancel buttons instead of plain Close
+    true   // setting this true shows OK/Cancel buttons instead of plain Close
 )
 ```
 
 
 ## HTML Window
 
-A standalone, floating window. Creating a window will make the plugin reside in memory, so remember to terminate it using `Beat.end()` in the callback, if needed.
+A standalone, floating window. Creating a window will make plugins reside in memory, so be sure to terminate it using `Beat.end()` in callback, if needed.
 
-`let htmlWindow = Beat.htmlWindow(htmlContent, width, height, callback)`   
+```js
+let htmlWindow = Beat.htmlWindow(htmlContent, width, height, callback)
+```
 
-The biggest difference to `htmlPanel` is, that you can transfer data in real time between plugin and its HTML window. Use `Beat.call("evaluatedJavaScript")` inside HTML to access Beat, and `htmlWindow.runJS("evaluatedJavaScript")` inside the plugin itself, to evaluate JavaScript in the window.
+The biggest difference to `htmlPanel` is that you can transfer data in real time between plugin and its HTML window.
+
+`htmlWindow.runJS("evaluatedJavaScript")` evaluates the given JavaScript string in the window. Inside the HTML window, you can use `Beat.call("evaluatedJavaScript")` to access Beat. Think of this as a client/server setup.
 
 **Always** remember to terminate the plugin using `Beat.end()` in the callback if you don't want to leave it running in the background.
 
@@ -113,7 +118,7 @@ The biggest difference to `htmlPanel` is, that you can transfer data in real tim
 
 ### Communicating with host plugin/document
 
-You can run any regular JavaScript inside HTML panel/window, but **NOT** your normal Beat plugin code
+You can run any regular JavaScript inside HTML panel/window, but **NOT** your normal Beat plugin code.
 
 Think of it as host/client situation: plugin is the host, HTML window is the client. Communication is handled using strings containing JavaScript code. HTML window provides couple of methods for this.
 
@@ -157,6 +162,41 @@ HTML:
 
 Communicating with the window is a constant and convoluted ping-pong of evaluations and stringified data. Look through existing plugin code or drop by Beat Discord to ask for help.  
 
+### Two-way communication
+
+**NOTE: Only available in Beat 1.99.2+ and macOS 11.0+**
+
+If you are targeting macOS 11+, you can use callbacks and promises to transfer data between your plugin and window.
+
+Plugin
+```js
+Beat.custom = {
+    hello: function () {
+        return "Hello world"
+    }
+}
+```
+HTML window
+```js
+Beat.callback("Beat.custom.hello()", (result) => {
+    // This will log "Hello world"
+    Beat.log(result)
+})
+```
+You can also use promises:
+```js
+let promise = Beat.callAndWait("Beat.custom.hello()")
+promise.then(
+    function (result) {
+        // Success
+        Beat.log(result)
+    },
+    function (error) {
+        // Something went wrong
+        Beat.log(error)
+    }
+)
+```
 
 ## Examples
 
@@ -192,7 +232,7 @@ Beat.onSceneIndexUpdate(function (index) {
 Beat.custom = {
     success: function() { 
                   Beat.log("Success!")
-              }
+             }
 }
 ```
 
