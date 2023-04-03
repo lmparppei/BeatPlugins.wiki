@@ -9,7 +9,6 @@ Examples below use HTML code created straight inside the plugin code, but you pr
 ## HTML Panel
 
 ```javascript
-
 Beat.htmlPanel(htmlContent, width, height, callback(result), okButton = true/false)
 ```
 
@@ -118,17 +117,82 @@ The biggest difference to `htmlPanel` is that you can transfer data in real time
 
 ### Communicating with host plugin/document
 
-You can run any regular JavaScript inside HTML panel/window, but **NOT** your normal Beat plugin code.
+**Read this part carefully to understand how communication between a plugin and an HTML window works.**
 
-Think of it as host/client situation: plugin is the host, HTML window is the client. Communication is handled using strings containing JavaScript code. HTML window provides couple of methods for this.
+You can run any regular JavaScript inside HTML panel/window, but **NOT** your normal Beat plugin code. Any communication with the host plugin happens through evaluation. Think of it as host/client situation: plugin is the host, HTML window is the client. Communication is handled using strings containing JavaScript code.
 
-To send data into an open window, use `Beat.runJS(evalString)`. It evaluates a **string** containing JavaScript code inside the HTML page.
+*However*, you can format your evaluated code as anonymous functions. Don't let this confuse you — any method sent to your plugin or client window will be considered a **string**.
 
-If you want to run plugin code from inside an HTML window, you similarly need to send it to the plugin for evaluation using `Beat.call()`. For example: `Beat.call("Beat.log('Hello')")`.
+#### Sending JavaScript to a window
 
-There are some quirks because of JavaScript scope and asynchronous communication. This is why you **can't** run plain functions through evaluation.
+```js
+let window = Beat.htmlWindow(html, 300,100, () => {
+    Beat.end()
+})
+window.runJS("console.log('This is logged in the window')")
+```
 
-For example, this _**WILL NOT WORK**_:
+To send data into an open window, use `window.runJS(evalString)`. It evaluates a **string** containing JavaScript code inside the HTML page.
+
+#### Sending JavaScript to the plugin
+
+If you want to run plugin code from inside an HTML window, you similarly need to send it to the plugin for evaluation. There are multiple ways to do this. There are also some quirks because of JavaScript scope and asynchronous communication, which is why you need to associate any functions in a custom object. More about this later.
+
+Communicating with the window is a constant and convoluted ping-pong of evaluations and stringified data. Look through existing plugin code or drop by Beat Discord to ask for help.
+
+`Beat.call(js, ...parameters)` — evaluates given JavaScript string in the plugin  
+`Beat.callAndWait(js, ...parameters)` — evaluates given JavaScript string in the plugin and returns a promise (macOS 11+ only)  
+`Beat.callback(js, ...parameters, callback, errorHandler)` — evaluates given JavaScript string in the plugin and executes either callback or error handler after the response (macOS 11+ only)  
+
+**Examples**
+
+```js
+// Log 'Hello' inside the plugin
+Beat.call("Beat.log('Hello')")
+
+// Runs the given code inside the plugin, and handles the return value
+Beat.callback("return 'Hello world'",
+    (returnValue) => {
+        Beat.log("Return value: " + returnValue) // logs 'Hello world'
+    },
+    (error) => {
+        // Something went wrong or the plugin returned NULL value
+    }
+)
+```
+
+Using strings can be a bit clumsy. That's why you can also send anonymous functions inside for evaluation. **NOTE** that this code is still converted to a **string**, so you can't use any window-scope variables, unless you provide them as the second argument.
+
+```js
+// Execute call with no response
+Beat.call((arg) => {
+    // This code is converted to a string and executed inside your plugin
+    Beat.log("This code is run inside the plugin with argument: " + arg)
+}, "Argument")
+
+// Execute call with no response
+Beat.callback(
+    // This code is converted to a string and executed inside your plugin
+    (arg1, arg2) => {    
+        Beat.log("Arguments: " + arg1 + ", " + arg2)
+        let line = Beat.lines()[0]
+        return line.string
+    },
+    // Values for arg1 and arg2 
+    ["Argument 1", "Argument 2],
+    // Error handler
+    (returnValue) => {
+        Beat.log("   ... received: " + returnValue)
+    },
+    (error) => {
+        // returned NULL or error
+    }
+)
+```
+
+There are some quirks because of JavaScript scope and asynchronous communication. This is why you **can't** run plain functions through evaluation. 
+
+For example, this __**WILL NOT WORK**__:
 
 HTML:  
 ```html
@@ -143,7 +207,7 @@ function hello() {
 }
 ```
 
-**Instead**, To call a custom function from inside the HTML, you need to register a custom `Beat` object.
+**Instead**, to call a custom function from inside the HTML, you need to register a custom `Beat` object. This __**WILL**__ work.
 
 Plugin:  
 ```javascript
@@ -157,32 +221,17 @@ Beat.custom = {
 HTML:  
 ```html
 <!-- This WILL work: -->
-<script>Beat.call("Beat.custom.hello()");</script>
+<script>
+    // Plain string 
+    Beat.call("Beat.custom.hello()")
+
+    // Anonymous function turned into a string
+    Beat.call(() => {
+        Beat.custom.hello()
+    })
+</script>
 ```
 
-Communicating with the window is a constant and convoluted ping-pong of evaluations and stringified data. Look through existing plugin code or drop by Beat Discord to ask for help.  
-
-### Two-way communication
-
-**NOTE: Only available in Beat 1.99.2+ and macOS 11.0+**
-
-If you are targeting macOS 11+, you can use callbacks and promises to transfer data between your plugin and window.
-
-Plugin
-```js
-Beat.custom = {
-    hello: function () {
-        return "Hello world"
-    }
-}
-```
-HTML window
-```js
-Beat.callback("Beat.custom.hello()", (result) => {
-    // This will log "Hello world"
-    Beat.log(result)
-})
-```
 You can also use promises:
 ```js
 let promise = Beat.callAndWait("Beat.custom.hello()")
