@@ -9,7 +9,7 @@ You can use `Beat.dispatch()` to run a background worker, and then `Beat.dispatc
 
 **WARNING:** NEVER call anything UI-related from a background thread. Everything that has to do with the actual editor or UI is synchronous. Be sure to fetch any required synchronous data (such as selected range, scenes, lines etc.) before entering a background thread. **Never** access anything synchronous while processing something in the background, or you might risk crashing the app.
 
-Using background threads in plugins is highly experimental and unrecommended, but I can't stop you anymore. Just be careful, dread lightly and **test** your code thoroughly.
+Be careful, dread lightly and **test** your code thoroughly.
 
 ### Background Threading Example
 
