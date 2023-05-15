@@ -51,10 +51,6 @@ The easiest way to debug your plugin code is to do it using the plugin console.
 `Beat.createDocumentFile()` — returns the plain-text Fountain file for current document, along with document settings JSON block  
 `Beat.createDocumentFileWithAdditionalSettings(settings)` — returns the plain-text Fountain file for current document, and appends custom JSON settings to the block  
 
-`Beat.screenplayHTML(settings)` — returns HTML rendered for printing  
-`Beat.previewHTML()` — returns the HTML currently displayed in preview tab  
-
-
 ## Access the editor
 
 *See [[Accessing the editor]]*
@@ -254,17 +250,6 @@ Beat.onSceneIndexChangeDisabled = true/false
 *See [[Printing]]*
 
 `Beat.printHTML(htmlString, settings)` — prints out a pure HTML document  
-
-%%
-## Preview data
-
-*See [[Preview data]]*
-
-`Beat.preview` — current preview controller  
-`Beat.preview.parser` — parser for the current preview controller  
-`Beat.currentPagination()` – [[pagination|Pagination]] used by the preview controller  
-`Beat.htmlString` — HTML string displayed by the preview controller  
-%%
 
 ## Pagination
 
