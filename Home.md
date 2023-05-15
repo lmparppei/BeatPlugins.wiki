@@ -25,7 +25,7 @@ If you are planning on creating your own plugins and are confused by this docume
   * [[Saving user and document settings]]
   * [[Resident plugins and listeners]]
   * [[Providing autocompletion suggestions]]
-  * [[Paginator]]
+  * [[Pagination]]
   * [[Preview data]]
   * [[Printing]]
   * [[File access]]
