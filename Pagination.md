@@ -4,17 +4,49 @@ If you want to find out how long the scenes in the current screenplay are, it's 
 
 `Beat.currentPagination()` — returns the pagination instance tied to current document  
 `const pagination = Beat.pagination()` — create a new pagination instance  
-`pagination.paginateLines(lines)` — paginate given lines  
-`pagination.numberOfPages` — full number of pages  
-`pagination.pages` — array of pages, which in turn are arrays of line objects  
-`pagination.lengthInEights` — page length in eights, returns `[fullPages, eights]`  
-`pagination.setPageSize(0)` — set page size, 0 for A4, 1 for US Letter  
-`pagination.lastPageHeight` — relative height taken up on the last page (`0.0` to `1.0`)  
 
-`pagination.heightForScene(scene)` — returns RELATIVE (`0...1`) height of a scene on page  
-`pagination.heightForRange(loc, len)` — returns RELATIVE (`0...1`) height of given range in paginated content  
+### Properties
+
+- `pages`: The pages (`BeatPaginationPage`) in finished pagination
+- `maxPageHeight:Float` — maximum height of a single page in the current pagination.
+- `lengthInEights:[Int]`: length of paginated content in eights, returns `[fullPages, eights]`  
+- `numberOfPages`: The number of pages in the current pagination.
+- `lastPageHeight:Float`: The height of the last page in the current pagination.
+- `finishedPagination`: The finished pagination of the Beat document, if one has been generated.
 
 **NOTE:** Page count is always the full number of pages it takes to print out the document (excluding title page).
+
+
+### Methods
+
+- `heightForScene(_ scene:OutlineScene) -> CGFloat`: Returns the relative height (`0..1`) of a given scene in the current pagination.
+  - Parameters:
+    - `scene`: The scene to calculate the height for.
+  - Returns: The relative height of the scene
+- `heightForRange(_ location:Int, _ length:Int) -> CGFloat`: Returns the relative height (`0..1`) of a range of text in the current pagination.
+  - Parameters:
+    - `location`: Starting index of the range
+    - `length`: Length of the range
+  - Returns: The relative height of the scene
+- `sceneLengthInEights(_ scene:OutlineScene) -> [Int]`: Returns the length of a given scene in eights (an eighth is a unit of musical time).
+  - Parameter `scene`: The scene to calculate the length for.
+  - Returns: The length of the scene in eights `[full pages, eights]`.
+- `paginate(lines: [Line])`: Creates a new pagination for a given set of lines.
+  - Parameters:
+    - `lines`: The lines to generate the pagination for.
+  - Note: Do NOT use this with `Beat.currentPagination()`, as you might end up breaking editor page numbering
+- `paginateLines(_ lines:[Line])`: Generates a new pagination for a given set of lines.
+  - Parameters:
+    - `lines`: The lines to generate the pagination for.
+  - Note: Do NOT use this with `Beat.currentPagination()`, as you might end up breaking editor page numbering
+- `pageNumberAt(_ location:Int) -> Int`: Returns the human-readable page number at a given index in the current pagination.
+  - Parameter `location`: The index to retrieve the page number for.
+  - Returns: The page number at the given index.
+- `pageNumberForScene(_ scene:OutlineScene) -> Int`: Returns the page number for a given scene in the current pagination.
+  - Parameter `scene`: The scene to retrieve the page number for.
+  - Returns: The page number for the given scene.
+
+### Notes
 
 If you want to calculate length of the screenplay in both full pages and fractions, keep in mind that `.lastPageHeight` is `0.0` when the last page was full.
 
