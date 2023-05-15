@@ -255,14 +255,23 @@ Beat.onSceneIndexChangeDisabled = true/false
 
 `Beat.printHTML(htmlString, settings)` — prints out a pure HTML document  
 
+%%
 ## Preview data
 
 *See [[Preview data]]*
 
 `Beat.preview` — current preview controller  
 `Beat.preview.parser` — parser for the current preview controller  
-`Beat.paginator` – [[paginator|Paginator]] used by the preview controller  
+`Beat.currentPagination()` – [[pagination|Pagination]] used by the preview controller  
 `Beat.htmlString` — HTML string displayed by the preview controller  
+%%
+
+## Pagination
+
+* See [[Pagination]]
+
+- `Beat.currentPagination()` – [[pagination|Pagination]] used by the preview controller  
+- `Beat.pagination()` — creates a new pagination
 
 ## Timer
 
