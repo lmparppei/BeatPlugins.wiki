@@ -2,8 +2,8 @@ While running a resident plugin (ie. something with either `onTextChange`, `onSe
 
 You can use `Beat.dispatch()` to run a background worker, and then `Beat.dispatch_sync()` to return its results to main thread.
 
-`Beat.async(function)` — run a function in a background thread  
-`Beat.sync(function)` — run a function in the main thread  
+- `Beat.async(function)` — run a function in a background thread  
+- `Beat.sync(function)` — run a function in the main thread  
  
 *Note*: These methods used to be called `Beat.dispatch()` and `Beat.dispatch_sync()`. The old names still work, but will be undocumented.
 
