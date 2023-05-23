@@ -1,3 +1,5 @@
+**NOTE: THIS PAGE IS EXPIRED.** Previews no longer rely on HTML roundtrip. Further information will follow soon.
+
 A live preview of the document is being created in the background when the user has stopped typing for a couple of seconds. You can access the preview data, either as-is, or by listening to when preview has been created.
 
 ## Preview object
