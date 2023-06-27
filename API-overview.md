@@ -62,6 +62,7 @@ The easiest way to debug your plugin code is to do it using the plugin console.
 - `Beat.scrollTo(index)` – scroll to character index  
 - `Beat.scrollToScene(scene)` – scroll to a scene object  
 - `Beat.scrollToLine(line)` – scroll to a line object  
+- `Beat.focusEditor()` — focus the editor window (from an HTML, for example)  
 
 ### Formatting 
 
