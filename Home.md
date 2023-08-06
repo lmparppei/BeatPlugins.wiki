@@ -17,9 +17,11 @@ If you are planning on creating your own plugins and are confused by this docume
   * [[Getting started]]
   * [[Accessing the editor]]
   * [[Document model]]
-* User interface
-  * [[Modal windows and prompts]]
+* HTML views
   * [[Displaying HTML content]]
+* User interface (macOS only)
+  * [[Modal windows and prompts]]
+  * [[Menus]]
   * [[Widgets]] (experimental)
 * Advanced
   * [[Saving user and document settings]]
