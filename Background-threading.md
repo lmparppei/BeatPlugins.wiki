@@ -36,3 +36,9 @@ Beat.dispatch(function () {
     })
 })
 ```
+
+### Multithreading madness
+
+Note that if you are dealing with live content, such as `Line` objects that are being manipulated while you are iterating through them, you can run into weird race conditions. The plugin API is in direct contact with Objective C and Swift, and unlike in your usual JavaScript code, you will need take memory access into consideration.
+
+If you run into crashes when doing stuff in the background, you are probably trying to access data while it's being mutated. Beat has some basic safeguards for that, but it's very easy to go around them. Always gather any data you need in the main thread and move into a background thread only after that.
