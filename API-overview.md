@@ -308,6 +308,29 @@ Beat.timer(1.0, function () {
 - `parser.lineAtIndex(index)` — get line item at given character index  
 `parser.sceneAtIndex(index)` — get outline item at given character index  
 
+## Accessing other documents
+
+- `Beat.document()` - returns the document object for *current* document  
+- `Beat.documents()` – returns an array of every open document  
+- `Beat.interface(document)` — returns a plugin API interface for another document  
+
+The `Beat` object always refers to the current document. If you need to access the *other* documents, you'll have to first retrieve a `Document` object and then create an so-called interface for it, which is identical to the `Beat` object, but refers to another document.
+
+```js
+const documents = Beat.documents()
+for (const doc of documents) {
+    if (doc == Beat.document()) {
+        // This is our open document. Skip.
+        continue
+    }
+
+    const interface = Beat.interface(doc)
+    // You can now use any plugin API methods on the other document using this interface.
+    interface.addString("Hello world", 0)
+}
+```
+
+
 ## Checking compatibility
 
 - `Beat.compatibleWith(versionString)` — see if the user is running a compatible version of Beat  
