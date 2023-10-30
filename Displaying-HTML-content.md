@@ -97,7 +97,7 @@ The biggest difference to `htmlPanel` is that you can transfer data in real time
 ### Interacting with windows
 
 `htmlWindow.title` — window title, can be changed at any time  
-`htmlWindow.setHTML(htmlString)` — set window content  
+`htmlWindow.setHTML(htmlString)` — set window content (**Note**: This will wipe the existing JS scope in your window, and it's essentially treated as a newly-loaded page)   
 `htmlWindow.setRawHTML(htmlString)` — set window content, overriding any Beat injections (**Warning**: You won't be able to call any Beat methods after this)  
 `htmlWindow.close()` — close the window and run callback  
 `htmlWindow.runJS(javascriptString)` — sends JavaScript to be evaluated in the window  
