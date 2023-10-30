@@ -55,6 +55,11 @@ The easiest way to debug your plugin code is to do it using the plugin console.
 
 *See [[Accessing the editor]]*
 
+### Adding and replacing text
+
+- `Beat.addString(String, index)` – add string at some index  
+- `Beat.replaceRange(index, length, string)` – replace a range with a string (which can be empty to remove text)  
+
 ### Navigating Through The Document
 
 - `Beat.selectedRange()` – returns a range object with `.location` and `.length` properties  
