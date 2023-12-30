@@ -4,7 +4,7 @@
 
 * **Be Inclusive** – avoid discriminatory language. For example, use *women/men/other* rather than male/female. Using gender-neutral pronouns *(ie. they, hän, hen, etc.)* is recommended when gender is ambiguous.
 
-* Preferrably distribute your plugins **free of charge** and make them open source. Nothing prevents you from making money out of custom plugins, but sharing your creations would be greatly appreciated! All official plugins are open source by default.
+* Preferrably distribute your plugins **free of charge** and make them open source. Nothing prevents you from making money out of custom plugins, but sharing your creations would be greatly appreciated! All official plugins are open source (MIT license) by default.
 
 
 ## Plugin Info
