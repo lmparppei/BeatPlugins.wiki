@@ -7,7 +7,12 @@ For development purposes, you can open the plugin console using `Beat.openConsol
 ### Plugin File
 
 Select *Tools → Plugin Library* and click on the folder icon on the right. This will open up your local plugin folder. Create a folder called 
-`Your Plugin.beatPlugin` and a new empty file with the same name under it (`Your Plugin.beatPlugin/Your Plugin.beatPlugin`). When you close the Plugin Library, a new plugin will appear under *Tools* called *Your Plugin*.
+`Your Plugin.beatPlugin` and a new empty file called `plugin.js` under it (or, alternatively a file with the same name, ie. `Your Plugin.beatPlugin/Your Plugin.beatPlugin`). 
+
+You should now have a file like this:  
+`Plugins/Your Plugin.beatPlugin/plugin.js` 
+
+When you close the Plugin Library, a new plugin will appear under *Tools* called *Your Plugin*.
 
 ### Writing the Code
 
