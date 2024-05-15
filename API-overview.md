@@ -337,6 +337,8 @@ for (const doc of documents) {
 
 ## Menus (macOS only)
 
+*See [[Menus]]*
+
 - `Beat.menuItem(title, [shortcuts], callback)` — creates and returns a menu item
 - `menuItem.on` — when `true`, menu item will display a checkmark next to it 
 - `Beat.separatorMenuItem()` — creates and returns a separator menu items
