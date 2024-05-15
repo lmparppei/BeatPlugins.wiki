@@ -335,6 +335,26 @@ for (const doc of documents) {
 }
 ```
 
+## Menus (macOS only)
+
+- `Beat.menuItem(title, [shortcuts], callback)` — creates and returns a menu item
+- `menuItem.on` — when `true`, menu item will display a checkmark next to it 
+- `Beat.separatorMenuItem()` — creates and returns a separator menu items
+
+- `Beat.menu(title, [children])` — creates (and adds) a menu with given menu items  
+- `menu.addItem(menuItem)` – adds a menu item  
+- `menu.removeItem(menuItem)` – removes a menu item  
+
+Whenever a menu is created, it's automatically added to the top menu bar.
+
+```js
+let item = Beat.menuItem("Hello World", ["alt", "cmd", "x"], () => {
+    Beat.log("Hello world")
+})
+
+let menu = Beat.menu("My menu", [item])
+```
+
 
 ## Checking compatibility
 
