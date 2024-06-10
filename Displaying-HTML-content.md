@@ -179,7 +179,7 @@ Beat.callback(
         return line.string
     },
     // Values for arg1 and arg2 
-    ["Argument 1", "Argument 2],
+    ["Argument 1", "Argument 2"],
     // Error handler
     (returnValue) => {
         Beat.log("   ... received: " + returnValue)
