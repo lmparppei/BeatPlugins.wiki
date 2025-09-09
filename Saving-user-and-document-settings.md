@@ -41,7 +41,7 @@ Save HTML window position when the window closed, and restore when launched agai
 const htmlWindow = Beat.htmlWindow("<h1>Hello world</h1>", 300, 80, function () {
     // Get frame and save it into user defaults
     const frame = htmlWindow.getFrame()
-    Beat.setUserDefault("windowPosition", frame)
+    Beat.setUserDefault("frame", frame)
 });
 
 // The window is now open. Get the previously saved frame and set it.
