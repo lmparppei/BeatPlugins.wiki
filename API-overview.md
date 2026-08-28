@@ -198,7 +198,7 @@ Beat.onSceneIndexUpdate(
 #### Listen to Document Saving
 
 ```javascript
-Beat.onDocumentSave(function () {
+Beat.onDocumentSaved(function () {
     // Do something when the document is saved
 })
 ```
